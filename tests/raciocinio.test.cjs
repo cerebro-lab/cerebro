@@ -27,3 +27,7 @@ test('raciocínio com conhecimento assimilado em situação nova',async()=>{
   assert.match(await diz('O que título tem a ver com vídeo?'),/título/i);
   assert.match(await diz('Quem perdeu a bicicleta?'),/vizinha/i);
 });
+test('raciocínio é a primeira opção e antigos ficam de reserva',async()=>{
+  assert.match(await diz('Quem perdeu a bicicleta?'),/vizinha/i);
+  assert.match(await diz('O que é título?'),/nome colocado no início/i);
+});

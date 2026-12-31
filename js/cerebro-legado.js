@@ -1527,6 +1527,7 @@ async function decisaoConversa(reconhecimento){
   if(origem==="sensores")return decisaoSensor(reconhecimento);
   if(origem==="olhos")return decisaoOlhos(reconhecimento);
   if(origem==="ouvido")return decisaoOuvido(reconhecimento);
+  if(reconhecimento.captacao.texto.includes("?")){const rel0=raciocinarRelacoes(reconhecimento,reconhecimento.captacao.texto.trim());if(rel0)return rel0;}
   const teoria=decisaoTeoria(reconhecimento);
   if(teoria)return teoria;
   const texto=reconhecimento.captacao.texto;
