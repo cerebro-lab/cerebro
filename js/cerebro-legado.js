@@ -1510,7 +1510,7 @@ async function raciocinarRelacoes(reconhecimento,t){
     const nos=nosDic;
     const liga=(a,b,frase)=>{if(!a||!b)return;a=norm(a).split(" ").pop();b=norm(b).split(" ").pop();if(!nos.has(a))nos.set(a,[]);nos.get(a).push({b,frase});if(!nos.has(b))nos.set(b,[]);nos.get(b).push({b:a,frase});};
     for(const alvo of [x,y]){
-      const v=DICIONARIO_WIKI[alvo];
+      const v=DICIONARIO_WIKI[alvo]||DICIONARIO_WIKI[alvo.replace(/a$/,"o")]||DICIONARIO_WIKI[alvo.replace(/o$/,"a")];
       if(v)for(const [classe,sentidos] of v)for(const sentido of sentidos){
         const frase=alvo+": "+sentido;
         for(const w of sentido.split(/[^a-zà-öø-ÿ-]+/i))if(w.length>3)liga(alvo,w,frase);
