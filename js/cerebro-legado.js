@@ -1533,7 +1533,7 @@ async function raciocinarRelacoes(reconhecimento,t){
     }
     const fila=[[x,[]]],vistos=new Set([x]);let caminho=null;
     while(fila.length){const [atual,passos]=fila.shift();if(atual===y){caminho=passos;break;}for(const e of nos.get(atual)||[])if(!vistos.has(e.b)){vistos.add(e.b);fila.push([e.b,[...passos,e.frase]]);}}
-    if(caminho&&caminho.length&&caminho.length<=2)return "A ligação vem do que foi dito: "+[...new Set(caminho)].map(f=>f.charAt(0).toLowerCase()+f.slice(1)).join("; ")+".";
+    if(caminho&&caminho.length)return "A ligação vem do que foi dito: "+[...new Set(caminho)].map(f=>f.charAt(0).toLowerCase()+f.slice(1)).join("; ")+".";
     if(x!==y)return "Não sei ligar "+m[1]+" a "+m[2]+" pelo que foi dito.";
   }
   return null;
