@@ -1450,7 +1450,7 @@ function proposicoes(reconhecimento,textoAtual){
   for(const f of (String(textoAtual).match(/[^.!?]+[.!?]?/g)||[]))if(f.trim()&&!f.includes("?"))frases.push(f.trim());
   return frases.map(f=>({frase:f.replace(/[.!?]+$/,""),...extrairEstrutura(f)}));
 }
-function raciocinarRelacoes(reconhecimento,t){
+async function raciocinarRelacoes(reconhecimento,t){
   const baixo=t.toLowerCase();
   const props=proposicoes(reconhecimento,t);
   const norm=x=>semAcento((x||"").toLowerCase()).replace(/^(o|a|os|as|um|uma)\s+/,"");
@@ -1505,9 +1505,23 @@ function raciocinarRelacoes(reconhecimento,t){
   m=baixo.match(/(?:o que|qual a relação entre|qual a relacao entre) (.+?) (?:tem a ver com|e) (.+?)\??$/);
   if(m){
     const x=norm(m[1]).split(" ").pop(),y=norm(m[2]).split(" ").pop();
-    const nos=new Map();
+    await Promise.all([x,y].map(w=>carregarDic(/^[a-z]$/.test(semAcento(w)[0])?semAcento(w)[0]:"outros")));
+    const nosDic=new Map();
+    const nos=nosDic;
     const liga=(a,b,frase)=>{if(!a||!b)return;a=norm(a).split(" ").pop();b=norm(b).split(" ").pop();if(!nos.has(a))nos.set(a,[]);nos.get(a).push({b,frase});if(!nos.has(b))nos.set(b,[]);nos.get(b).push({b:a,frase});};
+    for(const alvo of [x,y]){
+      const v=DICIONARIO_WIKI[alvo];
+      if(v)for(const [classe,sentidos] of v)for(const sentido of sentidos){
+        const frase=alvo+": "+sentido;
+        for(const w of sentido.split(/[^a-zà-öø-ÿ-]+/i))if(w.length>3)liga(alvo,w,frase);
+      }
+    }
     for(const p of props){liga(p.sujeito,p.objeto,p.frase);if(p.causa)for(const w of p.causa.split(/\s+/))liga(p.sujeito,w,p.frase);}
+    for(const fonte of [FILOSOFIA,INFORMATICA,FISICA,DICIONARIO])
+      for(const [tema,def] of Object.entries(fonte)){
+        const frase=tema+": "+def;
+        for(const w of String(def).split(/[^a-zà-öø-ÿ-]+/i))if(w.length>3)liga(tema,w,frase);
+      }
     for(const [tema,t2] of Object.entries(TEORIAS)){
       const frase=tema+": "+(t2.conceito||"");
       for(const w of String(t2.conceito||"").split(/[^a-zà-öø-ÿ-]+/i))if(w.length>3)liga(tema,w,frase);
@@ -1519,7 +1533,7 @@ function raciocinarRelacoes(reconhecimento,t){
     }
     const fila=[[x,[]]],vistos=new Set([x]);let caminho=null;
     while(fila.length){const [atual,passos]=fila.shift();if(atual===y){caminho=passos;break;}for(const e of nos.get(atual)||[])if(!vistos.has(e.b)){vistos.add(e.b);fila.push([e.b,[...passos,e.frase]]);}}
-    if(caminho&&caminho.length)return "A ligação vem do que foi dito: "+[...new Set(caminho)].map(f=>f.charAt(0).toLowerCase()+f.slice(1)).join("; ")+".";
+    if(caminho&&caminho.length&&caminho.length<=2)return "A ligação vem do que foi dito: "+[...new Set(caminho)].map(f=>f.charAt(0).toLowerCase()+f.slice(1)).join("; ")+".";
     if(x!==y)return "Não sei ligar "+m[1]+" a "+m[2]+" pelo que foi dito.";
   }
   return null;
@@ -1531,7 +1545,7 @@ async function decisaoConversa(reconhecimento){
   if(origem==="sensores")return decisaoSensor(reconhecimento);
   if(origem==="olhos")return decisaoOlhos(reconhecimento);
   if(origem==="ouvido")return decisaoOuvido(reconhecimento);
-  if(reconhecimento.captacao.texto.includes("?")){const rel0=raciocinarRelacoes(reconhecimento,reconhecimento.captacao.texto.trim());if(rel0)return rel0;}
+  if(reconhecimento.captacao.texto.includes("?")){const rel0=await raciocinarRelacoes(reconhecimento,reconhecimento.captacao.texto.trim());if(rel0)return rel0;}
   const teoria=decisaoTeoria(reconhecimento);
   if(teoria)return teoria;
   const texto=reconhecimento.captacao.texto;
@@ -1539,7 +1553,7 @@ async function decisaoConversa(reconhecimento){
   if(/\b(todo|toda|todos|todas|nenhum|nenhuma)\b/i.test(t))
     await Promise.all([...new Set(t.toLowerCase().split(/[^a-zà-ÿ]+/).filter(Boolean).map(w=>semAcento(w)[0]).filter(l=>/^[a-z]$/.test(l)))].map(l=>carregarDic(l)));
   const baixo=t.toLowerCase().replace(/[.!?]+$/,"");
-  if(t.includes("?")){const rel=raciocinarRelacoes(reconhecimento,t);if(rel)return rel;}
+  if(t.includes("?")){const rel=await raciocinarRelacoes(reconhecimento,t);if(rel)return rel;}
   if(/não perguntei|nao perguntei|não te perguntei/.test(baixo))return "Parei em \""+t+"\".";
   {const palavrasSaudacao=baixo.split(/[^a-zà-ÿ]+/).filter(Boolean);
   const saudacao=palavrasSaudacao.some(w=>["oi","olá","ola"].includes(w))||/(bom dia|boa tarde|boa noite)/.test(baixo);

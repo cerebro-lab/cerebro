@@ -31,3 +31,6 @@ test('raciocínio é a primeira opção e antigos ficam de reserva',async()=>{
   assert.match(await diz('Quem perdeu a bicicleta?'),/vizinha/i);
   assert.match(await diz('O que é título?'),/nome colocado no início/i);
 });
+test('raciocínio usa o dicionário completo pra ligar conceitos',async()=>{
+  assert.match(await diz('O que chuva tem a ver com água?'),/chuva|água/i);
+});
