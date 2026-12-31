@@ -1508,6 +1508,10 @@ function raciocinarRelacoes(reconhecimento,t){
     const nos=new Map();
     const liga=(a,b,frase)=>{if(!a||!b)return;a=norm(a).split(" ").pop();b=norm(b).split(" ").pop();if(!nos.has(a))nos.set(a,[]);nos.get(a).push({b,frase});if(!nos.has(b))nos.set(b,[]);nos.get(b).push({b:a,frase});};
     for(const p of props){liga(p.sujeito,p.objeto,p.frase);if(p.causa)for(const w of p.causa.split(/\s+/))liga(p.sujeito,w,p.frase);}
+    for(const [tema,t2] of Object.entries(TEORIAS)){
+      const frase=tema+": "+(t2.conceito||"");
+      for(const w of String(t2.conceito||"").split(/[^a-zà-öø-ÿ-]+/i))if(w.length>3)liga(tema,w,frase);
+    }
     for(const [tema,a] of Object.entries(ASSIMILADOS)){
       const frase=tema+": "+(a.definicao||"")+(a.ligacao?", ligado a "+a.ligacao:"");
       for(const w of String(a.definicao||"").split(/[^a-zà-öø-ÿ-]+/i))if(w.length>3)liga(tema,w,frase);
