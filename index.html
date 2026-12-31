@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Cérebro — gramática e dicionário</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#101418;color:#e8edf2}
+main{max-width:720px;margin:0 auto;padding:20px}h1{font-size:24px}p{line-height:1.5;color:#b9c4cf}
+textarea{width:100%;box-sizing:border-box;min-height:80px;font-size:18px;padding:12px;border-radius:10px;border:1px solid #33404d;background:#171e26;color:#e8edf2}
+button{font-size:18px;padding:12px 20px;margin-top:10px;border:0;border-radius:10px;background:#f5c518;color:#111;font-weight:700}
+input,select{width:100%;box-sizing:border-box;font-size:17px;padding:11px;margin-top:8px;border-radius:10px;border:1px solid #33404d;background:#101418;color:#e8edf2}
+.apagar{font-size:14px;padding:5px 10px;margin:0 0 0 8px;background:#33404d;color:#e8edf2}
+.card{background:#171e26;border:1px solid #26313d;border-radius:12px;padding:14px;margin-top:14px}
+table{width:100%;border-collapse:collapse}td,th{padding:8px;border-bottom:1px solid #26313d;text-align:left}
+.desconhecida{color:#ff9d7a}
+.sentido-ok{color:#8fe3a8}.sentido-alerta{color:#ff9d7a}.sentido-neutro{color:#b9c4cf}
+#historicoConversa{display:flex;flex-direction:column;gap:8px;max-height:55vh;overflow:auto;padding:6px 0}#historicoConversa>div{background:#101418;border:1px solid #26313d;border-radius:14px;padding:10px 12px;max-width:88%}details{margin-top:16px}summary{cursor:pointer;color:#b9c4cf;padding:8px 0}</style></head><body><main>
+<h1>Cérebro</h1>
+<p id="letras" style="letter-spacing:2px"></p>
+<div class="card" id="chat">
+<div id="historicoConversa"></div>
+<details><summary>Análise, sentidos e aprender palavra</summary>
+<textarea id="frase" placeholder="Escreve a frase"></textarea>
+<button id="analisar">Analisar</button>
+<div id="resultado"></div>
+<input id="conversaInput" placeholder="Escreve aqui">
+<button id="enviarConversa">Enviar</button>
+<button id="ouvir">Ligar ouvido</button>
+<span id="ouvidoStatus"></span>
+</div>
+<div class="card"><b>Sentidos</b>
+<button id="sensores">Ligar sensores</button>
+<button id="olhos">Ligar olhos</button>
+<div id="leituras" style="white-space:pre-line"></div>
+</div>
+<div class="card"><b>Aprender palavra nova</b>
+<input id="palavraNova" placeholder="Palavra nova">
+<select id="classeNova">
+<option value="substantivo">substantivo</option><option value="verbo">verbo</option>
+<option value="adjetivo">adjetivo</option><option value="advérbio">advérbio</option>
+<option value="pronome">pronome</option><option value="preposição">preposição</option>
+<option value="conjunção">conjunção</option><option value="artigo">artigo</option>
+<option value="numeral">numeral</option><option value="interjeição">interjeição</option>
+</select>
+<input id="significadoNova" placeholder="Significado">
+<button id="aprender">Aprender</button>
+<p id="avisoAprender"></p><div id="listaAprendidas"></div>
+</div>
+<p style="font-size:12px">Dicionário: Wikcionário (CC BY-SA 4.0) · Enciclopédia: Wikipédia (CC BY-SA)</p></details></main>
+<script src="js/cerebro-legado.js"></script>html>

@@ -1,0 +1,437 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Gramática normativa</title>
+<style>
+body{font-family:system-ui,sans-serif;margin:0;background:#101418;color:#e8edf2}
+main{max-width:720px;margin:0 auto;padding:20px}h1{font-size:24px}
+textarea{width:100%;box-sizing:border-box;min-height:80px;font-size:18px;padding:12px;border-radius:10px;border:1px solid #33404d;background:#171e26;color:#e8edf2}
+button{font-size:18px;padding:12px 20px;margin-top:10px;border:0;border-radius:10px;background:#f5c518;color:#111;font-weight:700}
+#saida{margin-top:16px;font-size:18px;line-height:1.5}
+</style></head><body><main>
+<h1>Gramática normativa</h1>
+<textarea id="frase" placeholder="Escreve a frase"></textarea>
+<button id="verificar">Verificar</button>
+<div id="saida"></div>
+</main><script>
+const CLASSES={
+"artigo":"o a os as um uma uns umas",
+"preposição":"de em para com por sem até entre sobre após contra desde perante",
+"contração":"do da dos das no na nos nas ao à aos às pelo pela pelos pelas num numa dele dela deles delas neste nesta nisto naquele naquela naquilo",
+"conjunção":"e mas ou que se quando porque como nem porém contudo portanto logo pois embora conforme",
+"pronome":"eu tu ele ela nós vós eles elas você vocês me te nos vos lhe lhes meu minha meus minhas teu tua teus tuas seu sua seus suas nosso nossa nossos nossas este esta estes estas isto esse essa esses essas isso aquele aquela aqueles aquelas aquilo quem qual quais quanto quanta tudo nada alguém ninguém cada outro outra mesmo mesma qualquer",
+"advérbio":"não já também só muito mais menos bem mal hoje ontem amanhã agora depois antes aqui ali lá onde assim talvez sempre nunca ainda cedo tarde",
+"numeral":"dois duas três quatro cinco seis sete oito nove dez primeiro primeira segundo segunda metade dobro ambos ambas",
+"interjeição":"ah opa nossa olá ei ufa eita"};
+const VERBOS={};
+const irregulares={
+"ser":"sou és é somos são era foi foste foram seja fosse fosses fossem sendo sido",
+"ler":"leio lês lê lemos leem lia leu leram leia lendo lido",
+"estar":"estou estás está estamos estão estava esteve estiveram esteja estando estado",
+"ter":"tenho tens tem temos têm tinha teve tiveram tenha tendo tido",
+"haver":"há havia houve havendo havido",
+"fazer":"faço fazes faz fazemos fazem fazia fez fizeram faça fazendo feito",
+"poder":"posso podes pode podemos podem podia pôde puderam possa podendo podido",
+"dizer":"digo dizes diz dizemos dizem dizia disse disseram diga dizendo dito",
+"ir":"vou vais vai vamos vão ia fui foram vá indo ido",
+"ver":"vejo vês vê vemos veem via viu viram veja vendo visto",
+"dar":"dou dás dá damos dão dava deu deram dê dando dado",
+"saber":"sei sabes sabe sabemos sabem sabia soube souberam saiba sabendo sabido",
+"querer":"quero queres quer queremos querem queria quis quiseram queira querendo querido",
+"vir":"venho vens vem vimos vêm vinha veio vieram venha vindo",
+"sair":"saio sais sai saímos saem saía saiu saíram saia saindo saído",
+"pedir":"peço pedes pede pedimos pedem pedia pediu pediram peça pedindo pedido",
+"sentir":"sinto sentes sente sentimos sentem sentia sentiu sentiram sinta sentindo sentido",
+"trazer":"trago trazes traz trazemos trazem trazia trouxe trouxeram traga trazendo trazido",
+"ouvir":"ouço ouves ouve ouvimos ouvem ouvia ouviu ouviram ouça ouvindo ouvido",
+"pôr":"ponho pões põe pomos põem punha pôs puseram ponha pondo posto",
+"cair":"caio cais cai caímos caem caía caiu caíram caindo caído",
+"subir":"subo sobes sobe subimos sobem subia subiu subiram subindo subido",
+"descer":"desço desces desce descemos descem descia desceu desceram descendo descido",
+"dormir":"durmo dormes dorme dormimos dormem dormia dormiu dormiram dormindo dormido",
+"morrer":"morro morres morre morremos morrem morria morreu morreram morrendo morto",
+"nascer":"nasço nasces nasce nascemos nascem nascia nasceu nasceram nascendo nascido",
+"andar":"ando andas anda andamos andam andava andou andaram andando andado"};
+const regulares="ficar falar pensar conhecer olhar voltar viver perder receber tirar conseguir começar mostrar reconhecer entender criar abrir lembrar explicar decidir descobrir construir ganhar esperar formar fechar responder trabalhar usar continuar mudar manter procurar levar pagar comprar vender chegar passar dever parecer deixar seguir encontrar chamar tornar sair tocar correr estudar lançar produzir buscar considerar representar enfrentar perguntar crescer aumentar surgir cumprir publicar desenvolver apoiar captar sentar cobrar comer beber gostar precisar custar escrever ajudar ensinar visitar amar colocar funcionar entrar terminar acabar diminuir andar guardar vender comprar abrir fechar usar criar construir produzir publicar desenvolver apoiar enfrentar representar considerar entender reconhecer lembrar explicar perguntar responder mostrar formar mudar manter ganhar perder receber conseguir começar encontrar seguir esperar procurar levar chamar conhecer olhar voltar viver ficar falar pensar trabalhar estudar tocar correr lançar buscar cumprir aumentar surgir crescer sentar captar".split(" ");
+const FORMAS_VERBO={};
+function registrarForma(forma,pessoa){if(!pessoa)return;if(!FORMAS_VERBO[forma])FORMAS_VERBO[forma]=new Set();for(const p of pessoa.split(","))FORMAS_VERBO[forma].add(p);}
+const PESSOA_IRREGULAR={"sou":"1s","és":"2s","é":"3s","somos":"1p","são":"3p","era":"1s,3s","foi":"3s","foste":"2s","foram":"3p","fosse":"1s,3s","fosses":"2s","fossem":"3p","leio":"1s","lês":"2s","lê":"3s","lemos":"1p","leem":"3p","lia":"1s,3s","leu":"3s","leram":"3p","estou":"1s","estás":"2s","está":"3s","estamos":"1p","estão":"3p","estava":"1s,3s","esteve":"3s","estiveram":"3p","tenho":"1s","tens":"2s","tem":"3s","temos":"1p","têm":"3p","tinha":"1s,3s","teve":"3s","tiveram":"3p","há":"3s","faço":"1s","fazes":"2s","faz":"3s","fazemos":"1p","fazem":"3p","fazia":"1s,3s","fez":"3s","fizeram":"3p","posso":"1s","podes":"2s","pode":"3s","podemos":"1p","podem":"3p","podia":"1s,3s","pôde":"3s","puderam":"3p","digo":"1s","dizes":"2s","diz":"3s","dizemos":"1p","dizem":"3p","dizia":"1s,3s","disse":"1s,3s","disseram":"3p","vou":"1s","vais":"2s","vai":"3s","vamos":"1p","vão":"3p","ia":"1s,3s","fui":"1s","vejo":"1s","vês":"2s","vê":"3s","vemos":"1p","veem":"3p","via":"1s,3s","viu":"3s","viram":"3p","dou":"1s","dás":"2s","dá":"3s","damos":"1p","dão":"3p","dava":"1s,3s","deu":"3s","deram":"3p","sei":"1s","sabes":"2s","sabe":"3s","sabemos":"1p","sabem":"3p","sabia":"1s,3s","soube":"1s,3s","souberam":"3p","quero":"1s","queres":"2s","quer":"3s","queremos":"1p","querem":"3p","queria":"1s,3s","quis":"1s,3s","quiseram":"3p","venho":"1s","vens":"2s","vem":"3s","vimos":"1p","vêm":"3p","vinha":"1s,3s","veio":"3s","vieram":"3p","saio":"1s","sais":"2s","sai":"3s","saímos":"1p","saem":"3p","saía":"1s,3s","saiu":"3s","saíram":"3p","peço":"1s","pedes":"2s","pede":"3s","pedimos":"1p","pedem":"3p","pedia":"1s,3s","pediu":"3s","pediram":"3p","sinto":"1s","sentes":"2s","sente":"3s","sentimos":"1p","sentem":"3p","sentia":"1s,3s","sentiu":"3s","sentiram":"3p","trago":"1s","trazes":"2s","traz":"3s","trazemos":"1p","trazem":"3p","trazia":"1s,3s","trouxe":"1s,3s","trouxeram":"3p","ouço":"1s","ouves":"2s","ouve":"3s","ouvimos":"1p","ouvem":"3p","ouvia":"1s,3s","ouviu":"3s","ouviram":"3p","ponho":"1s","pões":"2s","põe":"3s","pomos":"1p","põem":"3p","punha":"1s,3s","pôs":"3s","puseram":"3p"};
+for(const[inf,formas]of Object.entries(irregulares)){VERBOS[inf]=inf;for(const f of formas.split(" ")){VERBOS[f]=inf;registrarForma(f,PESSOA_IRREGULAR[f]);}}
+for(const inf of regulares){
+  VERBOS[inf]=inf;
+  const r=inf.slice(0,-2), term=inf.slice(-2);
+  let formas=[];
+  if(term==="ar")formas=[[r+"o","1s"],[r+"as","2s"],[r+"a","3s"],[r+"amos","1p"],[r+"ais","2p"],[r+"am","3p"],[r+"ava","1s,3s"],[r+"avas","2s"],[r+"ávamos","1p"],[r+"avam","3p"],[r+"ei","1s"],[r+"aste","2s"],[r+"ou","3s"],[r+"astes","2p"],[r+"aram","3p"],[r+"arei","1s"],[r+"arás","2s"],[r+"ará","3s"],[r+"aremos","1p"],[r+"arão","3p"],[r+"e","1s,3s"],[r+"es","2s"],[r+"emos","1p"],[r+"em","3p"],[r+"ando",""],[r+"ado",""]];
+  if(term==="er")formas=[[r+"o","1s"],[r+"es","2s"],[r+"e","3s"],[r+"emos","1p"],[r+"eis","2p"],[r+"em","3p"],[r+"ia","1s,3s"],[r+"ias","2s"],[r+"íamos","1p"],[r+"iam","3p"],[r+"i","1s"],[r+"este","2s"],[r+"eu","3s"],[r+"estes","2p"],[r+"eram","3p"],[r+"erei","1s"],[r+"erás","2s"],[r+"erá","3s"],[r+"eremos","1p"],[r+"erão","3p"],[r+"a","1s,3s"],[r+"as","2s"],[r+"amos","1p"],[r+"am","3p"],[r+"endo",""],[r+"ido",""]];
+  if(term==="ir")formas=[[r+"o","1s"],[r+"es","2s"],[r+"e","3s"],[r+"imos","1p"],[r+"is","2p"],[r+"em","3p"],[r+"ia","1s,3s"],[r+"ias","2s"],[r+"íamos","1p"],[r+"iam","3p"],[r+"i","1s"],[r+"iste","2s"],[r+"iu","3s"],[r+"istes","2p"],[r+"iram","3p"],[r+"irei","1s"],[r+"irás","2s"],[r+"irá","3s"],[r+"iremos","1p"],[r+"irão","3p"],[r+"a","1s,3s"],[r+"as","2s"],[r+"amos","1p"],[r+"am","3p"],[r+"indo",""],[r+"ido",""]];
+  for(const[f,pessoa]of formas){if(!VERBOS[f])VERBOS[f]=inf;registrarForma(f,pessoa);}
+}
+const SUBSTANTIVOS=new Set("ano dia vez casa coisa homem mulher vida tempo mundo parte forma pessoa trabalho preço produto cliente dinheiro link canal cidade país empresa grupo nome caso ponto direito fato estado sistema história momento lugar problema questão serviço exemplo relação sentido palavra ideia verdade essência corpo mão olho voz ouvido cérebro gramática dicionário inteligência alma razão memória experiência natureza cadeira fiado banco manga capital vídeo filme foto imagem tv televisão conta cartão fatura praça parque madeira fruta suco camisa roupa braço juros passo lugar porta janela cachorro gato cavalo loja escola hospital aluno professor".split(" "));
+const ADJETIVOS=new Set("grande pequeno novo velho bom mau certo errado último próprio geral público livre forte fraco alto baixo quente frio cheio vazio pronto capaz perfeito eterno material sensível inteligível humano doce".split(" "));
+function escapar(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;");}
+function checarConcordancia(palavras,analise){
+  const erros=[];
+  const artigos={"o":["m","s"],"a":["f","s"],"os":["m","p"],"as":["f","p"],"um":["m","s"],"uma":["f","s"],"uns":["m","p"],"umas":["f","p"]};
+  const generoConhecido={"produto":"m","dia":"m","problema":"m","sistema":"m","mapa":"m","coração":"m","homem":"m","cérebro":"m","livro":"m","bolo":"m","preço":"m","dinheiro":"m","link":"m","canal":"m","nome":"m","trabalho":"m","tempo":"m","mundo":"m","corpo":"m","olho":"m","ouvido":"m","banco":"m","vídeo":"m","filme":"m","cartão":"m","braço":"m","pessoa":"f","mão":"f","foto":"f","moto":"f","casa":"f","cadeira":"f","loja":"f","ideia":"f","palavra":"f","verdade":"f","essência":"f","alma":"f","razão":"f","memória":"f","experiência":"f","gramática":"f","inteligência":"f","história":"f","cidade":"f","empresa":"f","conta":"f","fatura":"f","praça":"f","camisa":"f","roupa":"f","mulher":"f","voz":"f","natureza":"f","relação":"f","questão":"f","forma":"f","parte":"f","vida":"f","coisa":"f"};
+  const comuns=new Set("cliente estudante presidente gerente artista dentista jornalista motorista".split(" "));
+  const singularS=new Set("ônibus lápis país mais mês português inglês francês".split(" "));
+  function numeroNome(p){
+    const x=p.toLowerCase();
+    if(singularS.has(x))return "s";
+    return /(ões|ães|ais|éis|óis|is|us|es|s)$/.test(x)&&x.length>3?"p":"s";
+  }
+  function generoNome(p){
+    let x=p.toLowerCase();
+    if(comuns.has(x)||comuns.has(x.replace(/s$/,"")))return null;
+    if(generoConhecido[x])return generoConhecido[x];
+    if(x.endsWith("s"))x=x.slice(0,-1);
+    if(generoConhecido[x])return generoConhecido[x];
+    if(/(ção|são|dade|agem|eza|ice)$/.test(x))return "f";
+    if(/(mento|ismo|ório|ário)$/.test(x))return "m";
+    if(x.endsWith("o"))return "m";
+    if(x.endsWith("a"))return "f";
+    return null;
+  }
+  const numerais=new Set("um uma dois duas três tres quatro cinco seis sete oito nove dez onze doze cem mil".split(" "));
+  for(let i=0;i<palavras.length-1;i++){
+    if(numerais.has(palavras[i+1].toLowerCase()))continue;
+    const art=artigos[palavras[i].toLowerCase()];
+    if(!art||!/^(substantivo|desconhecida)/.test(analise[i+1].classe))continue;
+    const nome=palavras[i+1];
+    if(numeroNome(nome)!==art[1])erros.push(escapar(palavras[i]+" "+nome)+": número");
+    const g=generoNome(nome);
+    if(g&&g!==art[0])erros.push(escapar(palavras[i]+" "+nome)+": gênero");
+  }
+  const idx=analise.findIndex(a=>a.classe==="verbo");
+  if(idx>0){
+    const pessoasPronome={"eu":"1s","tu":"2s","ele":"3s","ela":"3s","você":"3s","nós":"1p","vós":"2p","eles":"3p","elas":"3p","vocês":"3p"};
+    let pessoaSujeito=null,rotuloSujeito=null;
+    for(let i=0;i<idx;i++){
+      const p=palavras[i].toLowerCase();
+      if(pessoasPronome[p]){pessoaSujeito=pessoasPronome[p];rotuloSujeito=palavras[i];break;}
+      if(/^substantivo/.test(analise[i].classe)&&!(i>0&&/^(preposição|contração)$/.test(analise[i-1].classe))&&!(i>0&&numerais.has(palavras[i-1].toLowerCase()))){
+        pessoaSujeito="3"+numeroNome(palavras[i]);rotuloSujeito=palavras[i];break;
+      }
+    }
+    const forma=palavras[idx].toLowerCase();
+    const pessoasVerbo=FORMAS_VERBO[forma];
+    if(pessoaSujeito&&pessoasVerbo&&!pessoasVerbo.has(pessoaSujeito))
+      erros.push(escapar(rotuloSujeito+" "+palavras[idx])+": pessoa/número do verbo");
+  }
+  // adjetivo depois de verbo de ligação concorda em número com o sujeito
+  const ligacao=new Set("é são está estão estava estavam ficou ficaram parece parecem continua continuam anda andam".split(" "));
+  for(let i=1;i<palavras.length-1;i++){
+    if(!ligacao.has(palavras[i].toLowerCase()))continue;
+    const adj=palavras[i+1].toLowerCase();
+    if(!/(o|a|e|os|as|es)$/.test(adj)||numerais.has(adj))continue;
+    let sujeitoPlural=null;
+    for(let j=0;j<i;j++){
+      const pj=palavras[j].toLowerCase();
+      if(["eles","elas","vocês","nós"].includes(pj)){sujeitoPlural=true;break;}
+      if(["ele","ela","você","eu","tu"].includes(pj)){sujeitoPlural=false;break;}
+      if(/^substantivo/.test(analise[j].classe)&&!(j>0&&/^(preposição|contração)$/.test(analise[j-1].classe))){sujeitoPlural=numeroNome(palavras[j])==="p";break;}
+      if(artigos[pj]){sujeitoPlural=artigos[pj][1]==="p";}
+    }
+    const adjPlural=/(os|as|es)$/.test(adj)&&!singularS.has(adj);
+    if(sujeitoPlural!==null&&sujeitoPlural!==adjPlural)
+      erros.push(escapar(palavras[i]+" "+palavras[i+1])+": número do adjetivo");
+  }
+  if(erros.length)return{tipo:"alerta",texto:"errada: "+erros.join("; ")+"."};
+  return{tipo:"ok",texto:"certa."};
+}
+const ACENTOS={"voce":"você","nao":"não","ja":"já","tambem":"também","portugues":"português","redacao":"redação","oracao":"oração","coracao":"coração","razao":"razão","entao":"então","alem":"além","apos":"após","ate":"até","tres":"três","mes":"mês","historia":"história","memoria":"memória","essencia":"essência","inteligencia":"inteligência","gramatica":"gramática","dicionario":"dicionário","enciclopedia":"enciclopédia","filosofia":"filosofia","analise":"análise","inicio":"início","facil":"fácil","dificil":"difícil","possivel":"possível","necessario":"necessário","importante":"importante","publico":"público","unico":"único","ultimo":"último","proximo":"próximo","numero":"número","palavra":"palavra"};
+function checarAcentuacaoPontuacao(texto){
+  const problemas=[];
+  const palavras=texto.toLowerCase().split(/[^a-zà-öø-ÿ]+/).filter(Boolean);
+  for(const w of palavras){
+    if(ACENTOS[w]&&ACENTOS[w]!==w)problemas.push(w+" → "+ACENTOS[w]);
+  }
+  if(/\s+[,.;:!?]/.test(texto))problemas.push("espaço antes de pontuação");
+  if(/[,;:](?=[a-zà-öø-ÿ])/.test(texto))problemas.push("falta espaço depois da vírgula");
+  if(/[.!?][a-zà-öø-ÿ]/.test(texto))problemas.push("falta espaço e maiúscula depois do ponto");
+  if(/[.!?]\s+[a-zà-öø-ÿ]/.test(texto))problemas.push("minúscula depois do ponto");
+  if(!/[.!?…]$/.test(texto.trim())&&texto.trim().split(/\s+/).length>2)problemas.push("falta ponto final");
+  if(/,,|\.\./.test(texto))problemas.push("pontuação repetida");
+  const PROPRIOS={"natal":"Natal","páscoa":"Páscoa","pascoa":"Páscoa","brasil":"Brasil","portugal":"Portugal","deus":"Deus","jesus":"Jesus","cristo":"Cristo","bíblia":"Bíblia","biblia":"Bíblia"};
+  for(const tok of texto.split(/[^a-zà-öø-ÿA-ZÀ-ÖØ-Þ]+/).filter(Boolean)){
+    const min=tok.toLowerCase();
+    if(PROPRIOS[min]&&tok!==PROPRIOS[min]&&!(min==="natal"&&/\bdia de natal\b/i.test(texto)))problemas.push("maiúscula:"+tok+"→"+PROPRIOS[min]);
+  }
+  if(/\bdia de natal\b/i.test(texto)&&!/\bDia de Natal\b/.test(texto))problemas.push("maiúscula:dia de natal→Dia de Natal");
+  return [...new Set(problemas)];
+}
+
+function checarNormativa(texto,analise){
+  const t=" "+texto.toLowerCase().trim()+" ";
+  const problemas=[];
+  // fronteira de palavra com acento: \b do JavaScript não reconhece à, é, ç
+  const regra=(re,msg)=>{if(re.test(t))problemas.push(msg);};
+  const P="(?<![a-zà-ÿ])",F="(?![a-zà-ÿ])";
+  const R=src=>new RegExp(P+src+F);
+  // porquês
+  regra(R("por que\\s*\\?"),"por que no fim da pergunta → por quê");
+  regra(/^\s*porque\b.*\?/,"porque em pergunta → por que");
+  regra(R("o por que"),"o por que → o porquê");
+  regra(R("o porque"),"o porque → o porquê");
+  // mal/mau: mal é advérbio (junto de verbo), mau é adjetivo (junto de substantivo)
+  regra(R("(está|esta|estou|foi|ficou|fica) mau"),"está mau → está mal");
+  regra(R("mal (humor|cheiro|gosto|aluno|exemplo|tempo|olho|caráter|carater|comportamento|resultado|serviço|servico|negócio|negocio)"),"mal antes de substantivo → mau");
+  if(analise)for(let i=0;i<analise.length-1;i++)
+    if(analise[i].palavra.toLowerCase()==="mal"&&/^substantivo/.test(analise[i+1].classe))
+      problemas.push("mal antes de substantivo → mau");
+  regra(R("mau (feito|falado|escrito|tratado|pago|vestido)"),"mau antes de particípio → mal");
+  // mas/mais: mas opõe, mais soma/quantidade
+  regra(/,\s*mais não\b/,"mais de oposição → mas");
+  regra(R("(quer|quero|querem|tem|tenho|precisa|preciso) mas"),"mas de quantidade → mais");
+  if(analise)for(let i=0;i<analise.length-1;i++)
+    if(analise[i].palavra.toLowerCase()==="mas"&&/^substantivo/.test(analise[i+1].classe)&&i>0&&analise[i-1].classe==="verbo")
+      problemas.push("mas de quantidade → mais");
+  // a/há: há é tempo passado, a é tempo futuro
+  regra(R("a (muito|pouco) tempo"),"a de tempo passado → há");
+  if(!/daqui a\b/.test(t))regra(R("(moro|mora|estou|está|esta|vivo|vive|trabalho|trabalha|chegou|chegaram|veio|foi) (aqui |ali |lá )?(a (dois|três|tres|quatro|cinco|seis|sete|oito|nove|dez|\\d+) (anos|meses|dias|horas|semanas))"),"a de tempo passado → há");
+  regra(R("a (dois|três|tres|quatro|cinco|\\d+) (anos|meses|dias) atrás"),"a com atrás → há");
+  regra(R("há .{0,20}atrás"),"há com atrás é redundância: um dos dois");
+  // onde/aonde: onde é lugar parado, aonde é movimento
+  regra(R("aonde (você|voce|tu|ele|ela) (está|esta|mora|fica|estava|morava)"),"aonde sem movimento → onde");
+  regra(R("onde (você|voce|tu|ele|ela) (vai|foi|irá|vem|veio|chega|chegou)"),"onde com movimento → aonde");
+  // crase: proibida antes de pronome pessoal, verbo e palavra masculina; obrigatória a+a feminino definido e nas horas
+  regra(R("à (ele|ela|você|voce|tu|mim|ti|nós|vos|eles|elas)"),"sem crase antes de pronome pessoal");
+  regra(R("à [a-zà-ÿ]+(ar|er|ir|or)"),"sem crase antes de verbo: a partir, a fazer");
+  regra(R("à (pé|cavalo|nado|bordo|prazo|vista|longe|distância)"),"sem crase: a pé, a cavalo");
+  regra(R("(vou|vai|foi|ir|chegou|chegar|chega|voltei|voltou|volta|retornou) a (escola|praia|feira|igreja|cidade|loja|padaria|farmácia|farmacia|estação|estacao|reunião|reuniao|aula|festa|casa da|praça|praca)"),"crase: vou à escola, à praia, à feira");
+  regra(R("(voltei|voltou|cheguei|chegou|saí|saiu|começa|comeca|termina) (a|as) (uma|duas|três|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|\\d+) horas"),"crase nas horas: às três horas");
+  regra(R("àquela hora"),"");
+  // colocação pronominal: frase não começa com átono; palavra atrativa puxa o pronome para antes do verbo
+  regra(/^\s*(me|te|se|lhe|nos|vos) [a-zà-ÿ]+/,"frase não começa com pronome átono na norma: disseram-me");
+  regra(R("(não|nao|nunca|jamais|quem|que|quando|onde|como|já|ja|também|tambem|sempre|talvez|embora|se|ninguém|ninguem|nada) [a-zà-ÿ]+-(me|te|se|lhe|lhes|nos|vos|o|a|os|as)"),"palavra atrativa pede próclise: não me disseram");
+  regra(R("para mim (fazer|dizer|ver|ir|comprar|vender|escrever|ler|trabalhar|estudar|chegar|sair|entrar|ficar)"),"para mim fazer → para eu fazer");
+  regra(R("entre eu e"),"entre eu e você → entre mim e você");
+  regra(R("com eu"),"com eu → comigo");
+  // regência verbal: verbo que exige preposição não aceita objeto direto
+  const regencia=[
+    ["assist","a","assistir ao filme, à aula: regência com a"],
+    ["obede[çc]","a","obedecer ao, à: regência com a"],
+    ["respond","a","responder à pergunta: regência com a"],
+        ["gost","de","gostar de: regência com de"],
+    ["precis","de","precisar de: regência com de"],
+    ["depend","de","depender de: regência com de"],
+        ["simpatiz","com","simpatizar com: regência com com"],
+    ["prefer","","preferir uma coisa a outra, não do que"]
+  ];
+  for(const [radical,prep,msg] of regencia){
+    if(radical==="prefer"){regra(R("pref[ei]r[a-zà-ÿ]* .{1,30} do que"),msg);continue;}
+    if(prep==="a")regra(new RegExp(P+radical+"[a-zà-ÿ]* (o|a|os|as|um|uma) [a-zà-ÿ]+"),msg);
+    else if(prep==="de")regra(new RegExp(P+radical+"[a-zà-ÿ]* (o|a|os|as|um|uma|muito|muita|pouco|pouca|tudo|nada|isso|isto|aquilo)(?![a-zà-ÿ])"),msg);
+    else regra(new RegExp(P+radical+"[a-zà-ÿ]* (o|a|os|as|ele|ela) [a-zà-ÿ]+"),msg);
+    if(radical==="cheg")regra(R("cheg[a-zà-ÿ]* em (casa|a cidade|o trabalho|a escola|o destino)"),msg);
+  }
+  regra(R("cheg[a-zà-ÿ]* em (casa|a cidade|o trabalho|a escola|o destino)"),"chegar a casa: regência com a");
+  regra(R("(lembr|esquec)[a-zà-ÿ]*-(me|te|se|nos) (o|a|os|as|um|uma) [a-zà-ÿ]+"),"lembrar-se de, esquecer-se de: regência com de");
+  // gostar/precisar/depender + substantivo direto, sem a preposição de
+  if(analise)for(let i=0;i<analise.length-1;i++){
+    const v=analise[i].palavra.toLowerCase();
+    if(/^(gost|precis|depend)[a-zà-ÿ]*$/.test(v)&&!/^(preposição|contração|conjunção|advérbio|pronome|artigo)$/.test(analise[i+1].classe)&&!/(ar|er|ir)$/.test(analise[i+1].palavra.toLowerCase()))
+      problemas.push(v.replace(/(o|a|as|am|ou|ei|amos)$/,"")+"ar de: regência com de");
+  }
+  regra(R("visar (o|a|os|as) (cargo|emprego|vaga)"),"visar ao cargo: regência com a");
+  regra(R("implicar (em|na|no)"),"implicar alguma coisa, sem em");
+  // concordância especial
+  regra(R("fazem (dois|três|tres|quatro|cinco|seis|sete|oito|nove|dez|\\d+) (anos|meses|dias|horas|semanas)"),"fazem dois anos → faz dois anos");
+  regra(R("haviam (muitos|muitas|poucos|poucas|vários|varias|várias|dois|duas|três|tres)"),"haviam muitos → havia muitos");
+  regra(R("a gente (vamos|fomos|estamos|somos|queremos|precisamos)"),"a gente vai, foi, está: verbo na terceira pessoa");
+  regra(R("menas"),"menas não existe: menos");
+  regra(R("(seje|esteje|sejem|estejem)"),"seje/esteje não existem: seja, esteja");
+  regra(R("concerteza"),"concerteza → com certeza");
+  regra(R("derrepente"),"derrepente → de repente");
+  regra(R("porisso"),"porisso → por isso");
+  return [...new Set(problemas.filter(Boolean))];
+}
+
+function classificar(palavra,frase){
+  const p=palavra.toLowerCase();
+  if(VERBOS[p])return{palavra,classe:"verbo",detalhe:"infinitivo: "+VERBOS[p]};
+  for(const[classe,lista]of Object.entries(CLASSES))if(lista.split(" ").includes(p))return{palavra,classe,detalhe:""};
+  const sing=p.replace(/s$/,"");
+  if(SUBSTANTIVOS.has(p)||SUBSTANTIVOS.has(sing))return{palavra,classe:"substantivo",detalhe:""};
+  if(ADJETIVOS.has(p)||ADJETIVOS.has(sing))return{palavra,classe:"adjetivo",detalhe:""};
+  if(/^\d+$/.test(p))return{palavra,classe:"numeral",detalhe:""};
+  if(/mente$/.test(p))return{palavra,classe:"advérbio",detalhe:""};
+  if(/(ção|são|dade|mento|agem|eza|ice|ismo|ista|ura|ez)$/.test(sing))return{palavra,classe:"substantivo",detalhe:""};
+  if(/(oso|osa|ável|ível|ico|ica|ivo|iva|nte)$/.test(sing))return{palavra,classe:"adjetivo",detalhe:""};
+  if(/(ar|er|ir)$/.test(p)&&p.length>3)return{palavra,classe:"verbo",detalhe:"infinitivo"};
+  return{palavra,classe:"desconhecida",detalhe:""};
+}
+const REGENCIA_NOMINAL=[
+  ["capaz","de",["em","para"]],["apto","a",["para","em"]],["favorável","a",["para","com"]],
+  ["contrário","a",["com","para"]],["ansioso","por",["com","para"]],["curioso","por",["com","para"]],
+  ["dependente","de",["em","a"]],["semelhante","a",["com","de"]],["longe","de",["em","a"]],
+  ["perto","de",["em","a"]],["cheio","de",["com","em"]],["livre","de",["em","a"]],
+  ["contente","com",["de","por"]],["satisfeito","com",["de","por"]],["preocupado","com",["de","por"]]
+];
+function checarRegenciaNominal(texto){
+  const t=" "+texto.toLowerCase().trim()+" ";
+  const problemas=[];
+  const contracoes={em:["em","na","no","nas","nos","num","numa"],a:["a","à","ao","às","aos"],de:["de","da","do","das","dos"],com:["com"],para:["para"],por:["por","pela","pelo"]};
+  for(const[adj,certa,erradas]of REGENCIA_NOMINAL)
+    for(const e of erradas)for(const forma of (contracoes[e]||[e]))
+      if(new RegExp("(?<![a-zà-ÿ])"+adj+"s? "+forma+"(?![a-zà-ÿ])").test(t))
+        problemas.push(adj+" "+forma+" → "+adj+" "+certa+": regência nominal");
+  return problemas;
+}
+function checarAHa(texto){
+  const t=texto.toLowerCase().trim();
+  if(/^a (dois|duas|três|tres|quatro|cinco|seis|sete|oito|nove|dez|\d+) (anos|meses|dias|horas|semanas)(?![a-zà-ÿ])/.test(t))
+    return["a de tempo passado no começo → há"];
+  return[];
+}
+function analisarGramatica(texto){
+  const palavras=texto.trim().split(/\s+/).map(p=>p.replace(/^[.,;:!?()"]+|[.,;:!?()"]+$/g,"")).filter(Boolean);
+  const analise=palavras.map(p=>classificar(p,palavras));
+  const erros=[];
+  erros.push(...checarNormativa(texto,analise));
+  erros.push(...checarRegenciaNominal(texto));
+  erros.push(...checarAHa(texto));
+  const conc=checarConcordancia(palavras,analise);
+  if(conc.tipo==="alerta")erros.push("concordância "+conc.texto.replace(/^errada: /,"").replace(/\.$/,""));
+  erros.push(...checarAcentuacaoPontuacao(texto));
+  return{palavras,analise,erros:[...new Set(erros)]};
+}
+
+
+// Julgamento montado da frase escrita: trecho capturado dela, correção gerada dela.
+function montar(texto,trecho,correcao,ponto){
+  let frase=texto.replace(trecho,correcao);
+  if(/^[A-ZÀ-Þ]/.test(trecho)&&correcao)frase=frase.replace(correcao,correcao[0].toUpperCase()+correcao.slice(1));
+  return{trecho,correcao,ponto,frase};
+}
+const ARTIGO_A={o:"ao",a:"à",os:"aos",as:"às",um:"a um",uma:"a uma"};
+const REGRAS_JULGAMENTO=[
+ ["porquês",/(?<![a-zà-ÿ])por que(\s*)\?(?![a-zà-ÿ])/i,m=>"por quê?"],
+ ["porquês",/^\s*porque(?![a-zà-ÿ])(?=.*\?)/i,m=>"Por que"],
+ ["porquês",/(?<![a-zà-ÿ])o por ?que(?![a-zà-ÿ])/i,m=>"o porquê"],
+ ["mal/mau",/(?<![a-zà-ÿ])(está|esta|estou|foi|ficou|fica) mau(?![a-zà-ÿ])/i,m=>m[1]+" mal"],
+ ["mal/mau",/(?<![a-zà-ÿ])mal (humor|cheiro|gosto|aluno|aluna|exemplo|tempo|olho|caráter|comportamento|resultado|serviço|negócio|menino|menina|homem|mulher|professor|professora)(?![a-zà-ÿ])/i,m=>"mau "+m[1]],
+ ["mal/mau",/(?<![a-zà-ÿ])mau (feito|falado|escrito|tratado|pago|vestido|comportado)(?![a-zà-ÿ])/i,m=>"mal "+m[1]],
+ ["mas/mais",/,\s*mais não(?![a-zà-ÿ])/i,m=>", mas não"],
+ ["mas/mais",/(?<![a-zà-ÿ])(quer|quero|querem|tem|tenho|precisa|preciso|pediu|comprou|ganhou) mas(?![a-zà-ÿ])/i,m=>m[1]+" mais"],
+ ["a/há",/(?<![a-zà-ÿ])a (muito|pouco) tempo(?![a-zà-ÿ])/i,m=>"há "+m[1]+" tempo"],
+ ["a/há",/^a (dois|duas|três|tres|quatro|cinco|seis|sete|oito|nove|dez|\d+) (anos|meses|dias|horas|semanas)(?![a-zà-ÿ])/i,m=>"Há "+m[1]+" "+m[2]],
+ ["a/há",/(?<![a-zà-ÿ])(moro|mora|estou|está|vivo|vive|trabalho|trabalha|chegou|chegaram|veio|foi) (aqui |ali |lá )?a (dois|três|tres|quatro|cinco|seis|sete|oito|nove|dez|\d+) (anos|meses|dias|horas|semanas)(?![a-zà-ÿ])/i,m=>m[1]+" "+(m[2]||"")+"há "+m[3]+" "+m[4]],
+ ["onde/aonde",/(?<![a-zà-ÿ])aonde (você|voce|tu|ele|ela) (está|esta|mora|fica|estava|morava)(?![a-zà-ÿ])/i,m=>"onde "+m[1]+" "+m[2]],
+ ["onde/aonde",/(?<![a-zà-ÿ])onde (você|voce|tu|ele|ela) (vai|foi|irá|vem|veio|chega|chegou)(?![a-zà-ÿ])/i,m=>"aonde "+m[1]+" "+m[2]],
+ ["crase",/(?<![a-zà-ÿ])à (ele|ela|você|voce|tu|mim|ti|nós|vos|eles|elas)(?![a-zà-ÿ])/i,m=>"a "+m[1]],
+ ["crase",/(?<![a-zà-ÿ])à ([a-zà-ÿ]+(?:ar|er|ir|or))(?![a-zà-ÿ])/i,m=>"a "+m[1]],
+ ["crase",/(?<![a-zà-ÿ])à (pé|cavalo|nado|bordo|prazo|vista|longe|distância)(?![a-zà-ÿ])/i,m=>"a "+m[1]],
+ ["crase",/(?<![a-zà-ÿ])(vou|vai|foi|fomos|foram|ir|chegou|chegar|chega|cheguei|voltei|voltou|volta|voltamos|retornou|levou|levei) a (escola|praia|feira|igreja|cidade|loja|padaria|farmácia|farmacia|estação|estacao|reunião|reuniao|aula|festa|praça|praca|missa|biblioteca)(?![a-zà-ÿ])/i,m=>m[1]+" à "+m[2]],
+ ["crase",/(?<![a-zà-ÿ])(voltei|voltou|cheguei|chegou|saí|saiu|começa|comeca|termina|acorda|acordou) (a|as) (uma|duas|três|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|\d+) horas(?![a-zà-ÿ])/i,m=>m[1]+" às "+m[3]+" horas"],
+ ["colocação pronominal",/(?<![a-zà-ÿ])(não|nao|nunca|jamais|quem|que|quando|onde|como|já|ja|também|tambem|sempre|talvez|embora|se|ninguém|ninguem|nada) ([a-zà-ÿ]+)-(me|te|se|lhe|lhes|nos|vos|o|a|os|as)(?![a-zà-ÿ])/i,m=>m[1]+" "+m[3]+" "+m[2]],
+ ["colocação pronominal",/^\s*(me|te|se|lhe|nos|vos) ([a-zà-ÿ]+)(?![a-zà-ÿ])/i,m=>m[2]+"-"+m[1].toLowerCase()],
+ ["colocação pronominal",/(?<![a-zà-ÿ])para mim ([a-zà-ÿ]+(?:ar|er|ir))(?![a-zà-ÿ])/i,m=>"para eu "+m[1]],
+ ["colocação pronominal",/(?<![a-zà-ÿ])entre eu e(?![a-zà-ÿ])/i,m=>"entre mim e"],
+ ["colocação pronominal",/(?<![a-zà-ÿ])com eu(?![a-zà-ÿ])/i,m=>"comigo"],
+ ["regência verbal",/(?<![a-zà-ÿ])((?:assist|obede[çc]|respond)[a-zà-ÿ]*) (o|a|os|as|um|uma) ([a-zà-ÿ]+)/i,m=>m[1]+" "+ARTIGO_A[m[2].toLowerCase()]+" "+m[3]],
+ ["regência verbal",/(?<![a-zà-ÿ])((?:gost|precis|depend)[a-zà-ÿ]*) ([a-zà-ÿ]+)(?![a-zà-ÿ])/i,(m,t)=>/(ar|er|ir)$/.test(m[2])||["de","muito","pouco","mais","menos"].includes(m[2].toLowerCase())?null:m[1]+" de "+m[2]],
+ ["regência verbal",/(?<![a-zà-ÿ])(cheg[a-zà-ÿ]*) em (casa|a cidade|o trabalho|a escola|o destino)(?![a-zà-ÿ])/i,m=>m[1]+" a "+m[2]],
+ ["regência verbal",/(?<![a-zà-ÿ])(pref[ei]r[a-zà-ÿ]* .{1,30}?) do que(?![a-zà-ÿ])/i,m=>m[1]+" a"],
+ ["regência verbal",/(?<![a-zà-ÿ])((?:lembr|esquec)[a-zà-ÿ]*-(?:me|te|se|nos)) (o|a|os|as|um|uma) ([a-zà-ÿ]+)/i,m=>m[1]+" "+({o:"do",a:"da",os:"dos",as:"das",um:"de um",uma:"de uma"})[m[2].toLowerCase()]+" "+m[3]],
+ ["regência verbal",/(?<![a-zà-ÿ])visar (o|a|os|as) (cargo|emprego|vaga)(?![a-zà-ÿ])/i,m=>"visar "+ARTIGO_A[m[1].toLowerCase()]+" "+m[2]],
+ ["concordância",/(?<![a-zà-ÿ])fazem (dois|três|tres|quatro|cinco|seis|sete|oito|nove|dez|\d+) (anos|meses|dias|horas|semanas)(?![a-zà-ÿ])/i,m=>"faz "+m[1]+" "+m[2]],
+ ["concordância",/(?<![a-zà-ÿ])haviam (muitos|muitas|poucos|poucas|vários|várias|dois|duas|três|tres)(?![a-zà-ÿ])/i,m=>"havia "+m[1]],
+ ["concordância",/(?<![a-zà-ÿ])a gente (vamos|fomos|estamos|somos|queremos|precisamos)(?![a-zà-ÿ])/i,m=>"a gente "+({vamos:"vai",fomos:"foi",estamos:"está",somos:"é",queremos:"quer",precisamos:"precisa"})[m[1].toLowerCase()]],
+ ["grafia",/(?<![a-zà-ÿ])menas(?![a-zà-ÿ])/i,m=>"menos"],
+ ["grafia",/(?<![a-zà-ÿ])(seje|sejem)(?![a-zà-ÿ])/i,m=>m[1].toLowerCase()==="seje"?"seja":"sejam"],
+ ["grafia",/(?<![a-zà-ÿ])(esteje|estejem)(?![a-zà-ÿ])/i,m=>m[1].toLowerCase()==="esteje"?"esteja":"estejam"],
+ ["grafia",/(?<![a-zà-ÿ])concerteza(?![a-zà-ÿ])/i,m=>"com certeza"],
+ ["grafia",/(?<![a-zà-ÿ])derrepente(?![a-zà-ÿ])/i,m=>"de repente"],
+ ["grafia",/(?<![a-zà-ÿ])porisso(?![a-zà-ÿ])/i,m=>"por isso"]
+];
+function julgamentosDaFrase(texto){
+  const julgamentos=[];
+  for(const[ponto,re,corrigir]of REGRAS_JULGAMENTO){
+    const m=texto.match(re);if(!m)continue;
+    const correcao=corrigir(m,texto);if(!correcao||correcao===m[0])continue;
+    julgamentos.push(montar(texto,m[0],correcao,ponto));
+  }
+  // regência nominal montada da frase
+  const contracoes={em:["em","na","no","nas","nos","num","numa"],a:["a","à","ao","às","aos"],de:["de","da","do","das","dos"],com:["com"],para:["para"],por:["por","pela","pelo"]};
+  const trocaPrep={na:"da",no:"do",nas:"das",nos:"dos",num:"de um",numa:"de uma","à":"da",ao:"do","às":"das",aos:"dos"};
+  for(const[adj,certa,erradas]of REGENCIA_NOMINAL)for(const e of erradas)for(const forma of(contracoes[e]||[e])){
+    const m=texto.match(new RegExp("(?<![a-zà-ÿ])("+adj+"s?) "+forma+"(?![a-zà-ÿ])","i"));
+    if(!m)continue;
+    const prepCorrigida=certa==="de"?(trocaPrep[forma]||"de"):certa;
+    julgamentos.push(montar(texto,m[0],m[1]+" "+prepCorrigida,"regência nominal"));
+  }
+  // concordância montada da frase
+  const palavras=texto.trim().split(/\s+/).map(p=>p.replace(/^[.,;:!?()"]+|[.,;:!?()"]+$/g,"")).filter(Boolean);
+  const analise=palavras.map(p=>classificar(p,palavras));
+  const conc=checarConcordancia(palavras,analise);
+  if(conc.tipo==="alerta"){
+    for(const item of conc.texto.replace(/^errada: /,"").replace(/\.$/,"").split("; ")){
+      const[trecho,pontoConc]=item.split(": ");
+      const partes=trecho.split(" ");
+      let correcao=null;
+      if(pontoConc==="número"||pontoConc==="gênero"){
+        const nome=partes[1],plural=/(ões|ães|ais|éis|óis|es|s)$/.test(nome.toLowerCase())&&nome.length>3;
+        const fem=/(ção|são|dade|agem|eza|ice|a)$/.test(nome.toLowerCase().replace(/s$/,""));
+        correcao=(plural?(fem?"as":"os"):(fem?"a":"o"))+" "+nome;
+      }else if(pontoConc==="pessoa/número do verbo"){
+        const pessoas={"eu":"1s","tu":"2s","ele":"3s","ela":"3s","você":"3s","nós":"1p","vós":"2p","eles":"3p","elas":"3p","vocês":"3p"};
+        const pessoa=pessoas[partes[0].toLowerCase()]||("3"+(/(s)$/.test(partes[0].toLowerCase())&&partes[0].length>3?"p":"s"));
+        const inf=VERBOS[partes[1].toLowerCase()];
+        const forma=Object.keys(VERBOS).find(f=>VERBOS[f]===inf&&FORMAS_VERBO[f]&&FORMAS_VERBO[f].has(pessoa));
+        if(forma)correcao=partes[0]+" "+forma;
+      }else if(pontoConc==="número do adjetivo"){
+        const adj=partes[1];
+        const artigo=[...palavras].reverse().find(w=>["o","a","os","as"].includes(w.toLowerCase()));
+        const fem=artigo&&["a","as"].includes(artigo.toLowerCase());
+        const plural=artigo&&["os","as"].includes(artigo.toLowerCase());
+        const raiz=adj.replace(/(os|as|o|a)$/i,"");
+        correcao=partes[0]+" "+raiz+(fem?"a":"o")+(plural?"s":"");
+      }
+      if(correcao&&correcao!==trecho)julgamentos.push(montar(texto,trecho,correcao,"concordância"));
+    }
+  }
+  // acentuação e pontuação montadas da frase
+  for(const prob of checarAcentuacaoPontuacao(texto)){
+    if(prob.startsWith("maiúscula:")){
+      const[errada,certa]=prob.slice(10).split("→");
+      const m=texto.match(new RegExp("(?<![a-zà-ÿ])"+errada.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"(?![a-zà-ÿ])","i"));
+      if(m)julgamentos.push(montar(texto,m[0],certa,"maiúscula"));
+    }else if(prob.includes(" → ")){
+      const[errada,certa]=prob.split(" → ");
+      const m=texto.match(new RegExp("(?<![a-zà-ÿ])"+errada+"(?![a-zà-ÿ])","i"));
+      if(m)julgamentos.push(montar(texto,m[0],certa,"acentuação"));
+    }else if(prob==="espaço antes de pontuação"){
+      const m=texto.match(/\s+([,.;:!?])/);if(m)julgamentos.push(montar(texto,m[0],m[1],"pontuação"));
+    }else if(prob==="falta espaço depois da vírgula"){
+      const m=texto.match(/([,;:])(?=[a-zà-öø-ÿ])/i);if(m)julgamentos.push(montar(texto,m[0],m[1]+" ","pontuação"));
+    }else if(prob==="minúscula depois do ponto"||prob==="falta espaço e maiúscula depois do ponto"){
+      const m=texto.match(/([.!?])\s*([a-zà-öø-ÿ])/);if(m)julgamentos.push(montar(texto,m[0],m[1]+" "+m[2].toUpperCase(),"pontuação"));
+    }else if(prob==="falta ponto final"){
+      julgamentos.push({trecho:texto.trim().split(/\s+/).slice(-1)[0],correcao:texto.trim().split(/\s+/).slice(-1)[0]+".",ponto:"pontuação",frase:texto.trim()+"."});
+    }else if(prob==="pontuação repetida"){
+      const m=texto.match(/,,|\.\./);if(m)julgamentos.push(montar(texto,m[0],m[0][0],"pontuação"));
+    }
+  }
+  const vistos=new Set();
+  return julgamentos.filter(j=>{const k=j.trecho+"|"+j.correcao;if(vistos.has(k))return false;vistos.add(k);return true;});
+}
+function analisarGramatica(texto){
+  const julgamentos=julgamentosDaFrase(texto);
+  return{julgamentos,erros:julgamentos.map(j=>j.trecho+" → "+j.correcao+" ("+j.ponto+")")};
+}
+
+if(typeof document!=="undefined"){
+  const campo=document.getElementById("frase"),saida=document.getElementById("saida");
+  document.getElementById("verificar").addEventListener("click",()=>{
+    const texto=campo.value.trim();
+    if(!texto){saida.textContent="";return;}
+    const r=analisarGramatica(texto);
+    saida.innerHTML=r.julgamentos.length
+      ? r.julgamentos.map(j=>"<p>“"+escapar(j.trecho)+"” → “"+escapar(j.correcao)+"” ("+escapar(j.ponto)+")<br>"+escapar(j.frase)+"</p>").join("")
+      : "<p>“"+escapar(texto)+"” — de acordo com a gramática normativa nos pontos codificados.</p>";
+  });
+}
+
+</script></body></html>

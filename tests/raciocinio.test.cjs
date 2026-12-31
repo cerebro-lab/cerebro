@@ -1,0 +1,29 @@
+const test=require('node:test');const assert=require('node:assert/strict');
+const fs=require('node:fs');const path=require('node:path');const vm=require('node:vm');
+const root=path.resolve(__dirname,'..');const els=new Map();
+const fe=id=>({id,value:'',innerHTML:'',textContent:'',style:{},dataset:{},addEventListener(){},querySelectorAll:()=>[],appendChild(){},remove(){},focus(){},play:async()=>{},getContext:()=>({drawImage(){},getImageData:()=>({data:new Uint8ClampedArray(16384)})})});
+const store={};const ctx={console,document:{activeElement:null,getElementById:id=>els.get(id)||els.set(id,fe(id)).get(id),createElement:fe},localStorage:{getItem:k=>store[k]||null,setItem:(k,v)=>store[k]=v,removeItem:k=>delete store[k]},window:{addEventListener(){},DeviceMotionEvent:null,DeviceOrientationEvent:null},navigator:{},fetch:async u=>{try{const d=fs.readFileSync(path.join(root,u.replace(/^\//,'')));return{ok:true,json:async()=>JSON.parse(d)}}catch{return{ok:false,json:async()=>({})}}},setTimeout,clearTimeout,Date,Math,JSON,Set,Map,Promise,URL,SpeechSynthesisUtterance:function(){}};
+vm.createContext(ctx);vm.runInContext(fs.readFileSync(path.join(root,'js/cerebro-legado.js'),'utf8'),ctx);
+const diz=f=>vm.runInContext(`responderConversa(${JSON.stringify(f)})`,ctx);
+test('raciocínio: consequência, relação, causa e conclusão da auditoria',async()=>{
+  await diz('A vizinha vendeu a bicicleta azul ontem porque precisava de dinheiro.');
+  assert.match(await diz('Se a bicicleta foi vendida, quem ficou sem bicicleta?'),/vizinha ficou sem a bicicleta/i);
+  assert.match(await diz('O que a vizinha tem a ver com dinheiro?'),/precisava de dinheiro/i);
+  await diz('A chuva molhou o telhado durante a madrugada.');
+  assert.match(await diz('Por que o telhado ficou molhado?'),/chuva molhou o telhado/i);
+  assert.match(await diz('Todo vendedor é comerciante. A vizinha é vendedora. Qual é a conclusão?'),/vizinha é comerciante/i);
+});
+test('raciocínio: combinações novas e desconhecimento sem inventar',async()=>{
+  assert.match(await diz('A vizinha é comerciante?'),/^Sim\./);
+  assert.match(await diz('Quem é comerciante?'),/vizinha/i);
+  await diz('O Pedro comprou o carro do vizinho ontem.');
+  assert.match(await diz('Quem ficou com o carro?'),/Pedro ficou com o carro/i);
+  assert.match(await diz('O que o Pedro tem a ver com o carro?'),/comprou o carro/i);
+  assert.match(await diz('O que a vizinha tem a ver com a lua?'),/Não sei/i);
+});
+test('raciocínio com conhecimento assimilado em situação nova',async()=>{
+  await diz('ensina título');
+  assert.match(await diz('Uso o título no início do meu vídeo para anunciar o assunto.'),/Assimilado/i);
+  assert.match(await diz('O que título tem a ver com vídeo?'),/título/i);
+  assert.match(await diz('Quem perdeu a bicicleta?'),/vizinha/i);
+});
