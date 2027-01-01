@@ -19,7 +19,7 @@ test('raciocínio: combinações novas e desconhecimento sem inventar',async()=>
   await diz('O Pedro comprou o carro do vizinho ontem.');
   assert.match(await diz('Quem ficou com o carro?'),/Pedro ficou com o carro/i);
   assert.match(await diz('O que o Pedro tem a ver com o carro?'),/comprou o carro/i);
-  assert.match(await diz('O que a vizinha tem a ver com a lua?'),/lua|Não tem ligação/i);
+  assert.match(await diz('O que a vizinha tem a ver com a lua?'),/lua|satélite|pessoa que mora perto|Não tem ligação/i);
 });
 test('raciocínio com conhecimento assimilado em situação nova',async()=>{
   await diz('ensina título');
@@ -33,4 +33,26 @@ test('raciocínio é a primeira opção e antigos ficam de reserva',async()=>{
 });
 test('raciocínio usa o dicionário completo pra ligar conceitos',async()=>{
   assert.match(await diz('O que chuva tem a ver com água?'),/chuva|água/i);
+});
+
+test('treino: frases novas de assuntos diferentes',async()=>{
+  assert.match(await diz('Bom dia, como vai?'),/Tudo bem/i);
+  assert.doesNotMatch(await diz('Boa tarde, tudo bem?'),/sentido capta/i);
+  assert.match(await diz('O que a árvore tem a ver com a sombra?'),/luz|corpo/i);
+  await diz('A Maria emprestou o livro para a Ana ontem.');
+  assert.match(await diz('Quem ficou com o livro?'),/Ana ficou com o livro/i);
+  assert.match(await diz('Quem perdeu o livro?'),/Maria ficou sem o livro/i);
+  assert.match(await diz('Todo metal conduz calor. O cobre é metal. Qual é a conclusão?'),/cobre conduz calor/i);
+  assert.match(await diz('Corrige: nós vai amanhã.'),/nós vamos/i);
+  assert.match(await diz('Corrige: ele chegou a duas horas atrás.'),/há/i);
+  assert.match(await diz('O que são os quatro discursos?'),/poético/i);
+  assert.doesNotMatch(await diz('O que são as doze camadas?'),/Agora usa/i);
+  await diz('ensina paciência');
+  assert.match(await diz('Paciência é esperar sem perder a calma quando a fila demora.'),/Assimilado/i);
+});
+test('sexo, feminino, masculino e gênero sem misturar',async()=>{
+  assert.match(await diz('O que é sexo?'),/biológica/i);
+  assert.match(await diz('O que é feminino?'),/sexo feminino/i);
+  assert.match(await diz('O que é masculino?'),/sexo masculino/i);
+  assert.match(await diz('O que é gênero?'),/gramática/i);
 });

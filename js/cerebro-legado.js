@@ -72,7 +72,7 @@ function significadoContexto(alvo,contexto){
   }
   return null;
 }
-const CONCEITOS_COMUNS={"casa": "construção que serve de moradia", "tempo": "sucessão dos momentos, passado, presente e futuro", "vida": "existência do ser vivo, do nascimento à morte", "homem": "pessoa adulta do sexo masculino; também a humanidade", "mulher": "pessoa adulta do sexo feminino", "criança": "pessoa na infância", "pessoa": "indivíduo humano consciente de si", "gente": "pessoas", "coisa": "tudo o que existe ou pode ser pensado", "dia": "período de luz entre a manhã e a noite; também 24 horas", "noite": "período sem luz do sol", "ano": "período de 12 meses, volta da Terra ao redor do Sol", "deus": "criador de tudo, Logos divino", "morte": "fim da vida do corpo", "mente": "capacidade de pensar, conhecer e decidir", "coração": "órgão que bombeia o sangue; também centro dos afetos", "cabeça": "parte do corpo onde ficam cérebro e rosto", "boca": "abertura por onde se come e se fala", "pé": "extremidade da perna, apoio do corpo e equilíbrio", "água": "líquido essencial à vida, H2O", "fogo": "combustão que produz luz e calor", "terra": "solo; também o planeta onde vivemos", "ar": "gás que respiramos e envolve a Terra", "sol": "estrela central do sistema solar, fonte de luz e calor", "lua": "satélite natural da Terra", "céu": "espaço acima de nós; também morada de Deus", "mar": "grande massa de água salgada", "rio": "curso de água doce que corre para o mar ou lago", "árvore": "planta grande de tronco e folhas", "animal": "ser vivo que sente e se move, não é planta nem pessoa", "cachorro": "animal doméstico, parente do lobo, companheiro do homem", "gato": "animal doméstico pequeno, de garras e bigodes", "cavalo": "animal quadrúpede usado para montar e carregar", "peixe": "animal aquático com nadadeiras e guelras", "pão": "alimento de farinha fermentada e assada", "leite": "líquido branco das fêmeas mamíferas, alimento", "carne": "tecido muscular; alimento de animal", "fruta": "parte comestível e geralmente doce da planta", "livro": "folhas com texto, guardadas juntas; obra escrita", "língua": "órgão da boca e da fala; também o idioma de um povo", "nome": "palavra que designa pessoa, coisa ou lugar", "cidade": "aglomeração de casas e pessoas com governo próprio", "país": "território com povo e governo próprios", "governo": "quem governa e administra um país ou lugar", "dinheiro": "meio de troca aceito para comprar e vender", "trabalho": "atividade para produzir algo ou ganhar a vida", "escola": "lugar onde se ensina e se aprende", "família": "pais, filhos e parentes ligados", "pai": "homem que tem filho", "mãe": "mulher que tem filho", "filho": "quem nasceu de pai e mãe, em relação a eles", "irmão": "filho dos mesmos pais", "amigo": "pessoa ligada por amizade e confiança", "inimigo": "pessoa contra outra, que quer o mal dela", "mentira": "afirmação falsa dita como verdade", "bem": "o que é bom e certo; também de boa maneira", "mal": "o que é mau e errado; também de má maneira", "bom": "que tem qualidade e faz bem", "mau": "que não presta, que faz mal", "grande": "de tamanho ou importância acima do comum", "pequeno": "de tamanho ou importância abaixo do comum", "novo": "com pouco tempo de existência", "velho": "com muito tempo de existência", "alto": "de muita altura", "baixo": "de pouca altura", "forte": "que tem força", "fraco": "que tem pouca força", "rico": "que tem muito dinheiro ou bens", "pobre": "que tem pouco dinheiro ou bens", "medo": "sentimento diante de perigo real ou imaginado", "prazer": "sentimento de satisfação e contentamento", "liberdade": "capacidade de agir e decidir sem constrangimento injusto", "justiça": "dar a cada um o que é seu por direito", "lei": "regra obrigatória imposta pela autoridade", "ordem": "disposição certa das coisas, cada uma em seu lugar", "guerra": "conflito armado entre povos ou países", "paz": "ausência de guerra, harmonia", "rei": "soberano de um reino", "povo": "conjunto dos habitantes de um país ou lugar", "estado": "situação em que algo está; também país organizado com governo", "igreja": "comunidade dos fiéis em Cristo; também o templo", "arte": "criação humana que expressa beleza e sentido", "ciência": "conhecimento ordenado e comprovado das coisas", "história": "estudo e relato dos acontecimentos passados", "sonho": "imagens da mente durante o sono; também desejo forte", "sono": "necessidade e ato de dormir", "fome": "necessidade de comer", "sede": "necessidade de beber água", "frio": "falta de calor, temperatura baixa", "calor": "temperatura alta, sensação de quente", "luz": "o que ilumina e permite ver", "sombra": "espaço sem luz direta, atrás de corpo opaco", "som": "vibração que o ouvido capta", "silêncio": "ausência de som", "caminho": "via por onde se vai; também direção da vida", "porta": "abertura e peça que fecha a entrada", "janela": "abertura na parede para luz e ar", "mesa": "móvel de superfície plana para comer, escrever e apoiar", "cama": "móvel para deitar e dormir", "roupa": "peça de tecido para cobrir o corpo", "comida": "o que serve para comer", "bebida": "líquido que se bebe", "venda": "ato de vender", "compra": "ato de comprar", "loja": "estabelecimento que vende produtos", "mercado": "lugar ou sistema onde se compra e vende", "conta": "cálculo; também registro de valores a pagar ou receber", "fatura": "documento com valores a pagar por compra ou serviço", "cartão": "peça retangular de papel ou plástico; cartão de crédito paga a prazo"};
+const CONCEITOS_COMUNS={"casa": "construção que serve de moradia", "tempo": "sucessão dos momentos, passado, presente e futuro", "vida": "existência do ser vivo, do nascimento à morte", "homem": "pessoa adulta do sexo masculino; também a humanidade", "mulher": "pessoa adulta do sexo feminino", "sexo": "condição biológica masculina ou feminina do ser vivo, dada no corpo", "feminino": "do sexo feminino; na gramática, gênero das palavras que se dizem com a", "masculino": "do sexo masculino; na gramática, gênero das palavras que se dizem com o", "gênero": "na gramática, masculino ou feminino das palavras; também espécie, classe de coisas da mesma natureza", "criança": "pessoa na infância", "pessoa": "indivíduo humano consciente de si", "gente": "pessoas", "coisa": "tudo o que existe ou pode ser pensado", "dia": "período de luz entre a manhã e a noite; também 24 horas", "noite": "período sem luz do sol", "ano": "período de 12 meses, volta da Terra ao redor do Sol", "deus": "criador de tudo, Logos divino", "morte": "fim da vida do corpo", "mente": "capacidade de pensar, conhecer e decidir", "coração": "órgão que bombeia o sangue; também centro dos afetos", "cabeça": "parte do corpo onde ficam cérebro e rosto", "boca": "abertura por onde se come e se fala", "pé": "extremidade da perna, apoio do corpo e equilíbrio", "água": "líquido essencial à vida, H2O", "fogo": "combustão que produz luz e calor", "terra": "solo; também o planeta onde vivemos", "ar": "gás que respiramos e envolve a Terra", "sol": "estrela central do sistema solar, fonte de luz e calor", "lua": "satélite natural da Terra", "céu": "espaço acima de nós; também morada de Deus", "mar": "grande massa de água salgada", "rio": "curso de água doce que corre para o mar ou lago", "árvore": "planta grande de tronco e folhas", "animal": "ser vivo que sente e se move, não é planta nem pessoa", "cachorro": "animal doméstico, parente do lobo, companheiro do homem", "gato": "animal doméstico pequeno, de garras e bigodes", "cavalo": "animal quadrúpede usado para montar e carregar", "peixe": "animal aquático com nadadeiras e guelras", "pão": "alimento de farinha fermentada e assada", "leite": "líquido branco das fêmeas mamíferas, alimento", "carne": "tecido muscular; alimento de animal", "fruta": "parte comestível e geralmente doce da planta", "livro": "folhas com texto, guardadas juntas; obra escrita", "língua": "órgão da boca e da fala; também o idioma de um povo", "nome": "palavra que designa pessoa, coisa ou lugar", "cidade": "aglomeração de casas e pessoas com governo próprio", "país": "território com povo e governo próprios", "governo": "quem governa e administra um país ou lugar", "dinheiro": "meio de troca aceito para comprar e vender", "trabalho": "atividade para produzir algo ou ganhar a vida", "escola": "lugar onde se ensina e se aprende", "família": "pais, filhos e parentes ligados", "pai": "homem que tem filho", "mãe": "mulher que tem filho", "filho": "quem nasceu de pai e mãe, em relação a eles", "irmão": "filho dos mesmos pais", "amigo": "pessoa ligada por amizade e confiança", "inimigo": "pessoa contra outra, que quer o mal dela", "mentira": "afirmação falsa dita como verdade", "bem": "o que é bom e certo; também de boa maneira", "mal": "o que é mau e errado; também de má maneira", "bom": "que tem qualidade e faz bem", "mau": "que não presta, que faz mal", "grande": "de tamanho ou importância acima do comum", "pequeno": "de tamanho ou importância abaixo do comum", "novo": "com pouco tempo de existência", "velho": "com muito tempo de existência", "alto": "de muita altura", "baixo": "de pouca altura", "forte": "que tem força", "fraco": "que tem pouca força", "rico": "que tem muito dinheiro ou bens", "pobre": "que tem pouco dinheiro ou bens", "medo": "sentimento diante de perigo real ou imaginado", "prazer": "sentimento de satisfação e contentamento", "liberdade": "capacidade de agir e decidir sem constrangimento injusto", "justiça": "dar a cada um o que é seu por direito", "lei": "regra obrigatória imposta pela autoridade", "ordem": "disposição certa das coisas, cada uma em seu lugar", "guerra": "conflito armado entre povos ou países", "paz": "ausência de guerra, harmonia", "rei": "soberano de um reino", "povo": "conjunto dos habitantes de um país ou lugar", "estado": "situação em que algo está; também país organizado com governo", "igreja": "comunidade dos fiéis em Cristo; também o templo", "arte": "criação humana que expressa beleza e sentido", "ciência": "conhecimento ordenado e comprovado das coisas", "história": "estudo e relato dos acontecimentos passados", "sonho": "imagens da mente durante o sono; também desejo forte", "sono": "necessidade e ato de dormir", "fome": "necessidade de comer", "sede": "necessidade de beber água", "frio": "falta de calor, temperatura baixa", "calor": "temperatura alta, sensação de quente", "luz": "o que ilumina e permite ver", "sombra": "espaço sem luz direta, atrás de corpo opaco", "som": "vibração que o ouvido capta", "silêncio": "ausência de som", "caminho": "via por onde se vai; também direção da vida", "porta": "abertura e peça que fecha a entrada", "janela": "abertura na parede para luz e ar", "mesa": "móvel de superfície plana para comer, escrever e apoiar", "cama": "móvel para deitar e dormir", "roupa": "peça de tecido para cobrir o corpo", "comida": "o que serve para comer", "bebida": "líquido que se bebe", "venda": "ato de vender", "compra": "ato de comprar", "loja": "estabelecimento que vende produtos", "mercado": "lugar ou sistema onde se compra e vende", "conta": "cálculo; também registro de valores a pagar ou receber", "fatura": "documento com valores a pagar por compra ou serviço", "cartão": "peça retangular de papel ou plástico; cartão de crédito paga a prazo"};
 Object.assign(CONCEITOS_COMUNS,{"ouro": "metal precioso amarelo, usado em joias e como reserva de valor", "madeira": "material duro das árvores, usado para construir e fazer móveis", "rua": "via pública entre casas e prédios, por onde passam pessoas e veículos", "força": "capacidade de mover, resistir ou vencer resistência", "saúde": "estado do corpo e da mente sem doença, funcionando bem", "presente": "tempo atual, agora; também dádiva que se oferece", "deserto": "região seca com pouca água e pouca vida", "médico": "profissional que trata doenças e cuida da saúde", "trabalhador": "pessoa que trabalha", "vendedor": "pessoa que vende", "comprador": "pessoa que compra", "risco": "possibilidade de perda ou perigo", "frase": "conjunto de palavras com sentido completo", "número": "quantidade contada ou medida; sinal que a representa", "carta": "mensagem escrita endereçada a alguém; também naipe de jogo", "papel": "folha para escrever e imprimir; também função que alguém cumpre", "ferro": "metal duro e resistente, usado em construção e ferramentas", "prata": "metal precioso branco e brilhante", "pedra": "corpo duro e compacto das rochas", "vidro": "material transparente e quebradiço, feito de areia fundida", "sapato": "calçado que cobre o pé", "carro": "veículo com motor para transportar pessoas por terra", "barco": "veículo para navegar na água", "avião": "aparelho que voa transportando pessoas e cargas", "telefone": "aparelho para falar com pessoa distante", "hospital": "lugar onde doentes são tratados", "praça": "espaço público aberto na cidade", "ponte": "construção que liga dois lados separados por rio ou vale", "campo": "terra fora da cidade, de plantação e criação", "floresta": "grande extensão de terra com muitas árvores", "montanha": "grande elevação de terra", "vale": "terra baixa entre montanhas", "ilha": "porção de terra cercada de água", "chuva": "água que cai das nuvens em gotas", "vento": "ar em movimento", "neve": "cristais de gelo que caem das nuvens", "gelo": "água congelada, em estado sólido", "fumaça": "gases visíveis que sobem de algo queimando", "poeira": "partículas finas suspensas no ar ou depositadas", "barulho": "ruído forte e confuso", "música": "arte de combinar sons com harmonia e ritmo", "dança": "movimentos do corpo em ritmo, geralmente com música", "jogo": "atividade com regras, para divertir ou competir", "bola": "objeto esférico usado em jogos", "brinquedo": "objeto feito para criança brincar", "festa": "reunião de pessoas para comemorar", "viagem": "ida de um lugar a outro distante", "pensamento": "ato e resultado de pensar", "texto": "conjunto de palavras escritas com sentido", "valor": "importância ou preço de algo", "custo": "quanto algo custa", "lucro": "ganho depois de descontados os custos", "perda": "ato de perder; prejuízo", "ganho": "o que se ganha, lucro", "perigo": "situação que ameaça causar dano", "segurança": "estado de estar protegido de perigo", "fraqueza": "falta de força", "doença": "disfunção do corpo ou da mente que prejudica a saúde", "remédio": "substância ou meio para curar ou aliviar doença", "professor": "pessoa que ensina", "aluno": "pessoa que aprende com professor", "chefe": "pessoa que comanda e decide numa organização"});
 Object.assign(CONCEITOS_COMUNS,{"título": "nome colocado no início de texto, livro, capítulo ou vídeo, que anuncia o assunto", "capítulo": "parte numerada de um livro ou texto", "parágrafo": "parte do texto separada, com uma ideia desenvolvida", "letra": "sinal escrito que representa um som da língua", "sílaba": "som ou conjunto de sons pronunciado de uma vez na palavra", "autor": "pessoa que cria obra, texto, livro ou vídeo", "capa": "parte externa que cobre livro ou caderno; também imagem de apresentação", "página": "cada lado de folha de livro ou caderno; também página de site", "índice": "lista ordenada dos assuntos ou capítulos de um livro", "resumo": "texto curto com as ideias principais de outro texto", "introdução": "parte inicial que apresenta o assunto", "desenvolvimento": "parte do meio que explica e prova as ideias", "conclusão": "parte final que fecha o assunto com o resultado do raciocínio", "assunto": "tema de que se fala ou escreve", "tema": "assunto central de texto, vídeo ou conversa", "descrição": "texto que descreve coisa, pessoa ou vídeo", "legenda": "texto que acompanha imagem ou vídeo explicando", "comentário": "opinião ou observação dita ou escrita sobre algo", "inscrito": "pessoa que segue um canal e recebe os vídeos novos", "canal": "meio ou página onde vídeos são publicados", "vídeo": "gravação de imagens em movimento com som", "imagem": "representação visual de coisa ou pessoa", "foto": "imagem registrada por câmera", "thumbnail": "imagem de capa de vídeo, feita para chamar atenção"});
 Object.assign(CONCEITOS_COMUNS,{"gramática normativa": "conjunto de regras do uso correto da língua: ortografia, acentuação, crase, regência, concordância e colocação pronominal", "crase": "fusão da preposição a com o artigo a, marcada com acento grave: à", "regência": "relação entre verbo ou nome e o complemento que ele exige, com ou sem preposição", "colocação pronominal": "posição do pronome átono junto ao verbo: antes, no meio ou depois", "ortografia": "escrita correta das palavras", "sintaxe": "parte da gramática que estuda a função das palavras na frase", "morfologia": "parte da gramática que estuda a forma e a classe das palavras", "fonética": "parte da gramática que estuda os sons da língua", "semântica": "parte que estuda o significado das palavras e frases", "sujeito": "termo da frase de quem se diz algo", "predicado": "o que se diz do sujeito", "objeto direto": "complemento do verbo sem preposição", "objeto indireto": "complemento do verbo com preposição", "adjunto": "termo que acrescenta informação ao nome ou ao verbo", "vocativo": "termo que chama a pessoa com quem se fala", "aposto": "termo que explica ou especifica outro termo"});
@@ -149,6 +149,8 @@ function classificar(palavra,frase){
   if(ADJETIVOS.has(p)||ADJETIVOS.has(p.replace(/s$/,"")))return{classe:"adjetivo",detalhe:""};
   if(/^\d+$/.test(p))return{classe:"numeral",detalhe:""};
   if(/(ar|er|ir)$/.test(p)&&p.length>3)return{classe:"verbo?",detalhe:"terminação de infinitivo, não confirmado no dicionário"};
+  const conj=p.match(/^(.+?)(ou|eu|iu|amos|emos|imos|aram|eram|iram|ando|endo|indo|ava|avam)$/);
+  if(conj&&p.length>4){const inf=conj[1]+({ou:"ar",eu:"er",iu:"ir",amos:"ar",emos:"er",imos:"ir",aram:"ar",eram:"er",iram:"ir",ando:"ar",endo:"er",indo:"ir",ava:"ar",avam:"ar"})[conj[2]];return{classe:"verbo",detalhe:"infinitivo: "+inf+" (conjugação regular)"};}
   if(/mente$/.test(p))return{classe:"advérbio?",detalhe:"terminação -mente, não confirmado"};
   if(/(ção|dade|mento|agem|eza|ismo|ista)$/.test(p))return{classe:"substantivo?",detalhe:"terminação comum de substantivo, não confirmado"};
   if(/(oso|osa|ável|ível|ico|ica|ivo|iva)$/.test(p))return{classe:"adjetivo?",detalhe:"terminação comum de adjetivo, não confirmado"};
@@ -209,7 +211,7 @@ function checarSentido(palavras,analise,negacao,pergunta){
   const sujeito=sIdx>=0?palavras[sIdx]:null, objeto=oIdx>=0?palavras[oIdx]:null;
   const ctx=semAcento(palavras.join(" ").toLowerCase());
   const catS=categorias(sujeito,sIdx>=0?analise[sIdx].classe:"",ctx), catO=categorias(objeto,oIdx>=0?analise[oIdx].classe:"",ctx);
-  const agente=catS.has("pessoa");
+  const agente=catS.has("pessoa")||(sujeito&&/^[A-ZÀ-Þ]/.test(sujeito)&&sIdx>0);
   const animal=catS.has("animal");
   const vivo=agente||animal;
   const coisaSujeito=sujeito&&!vivo&&catS.size>0;
@@ -650,7 +652,7 @@ function checarNormativa(texto,analise){
   // a/há: há é tempo passado, a é tempo futuro
   regra(R("a (muito|pouco) tempo"),"a de tempo passado → há");
   if(!/daqui a\b/.test(t))regra(R("(moro|mora|estou|está|esta|vivo|vive|trabalho|trabalha|chegou|chegaram|veio|foi) (aqui |ali |lá )?(a (dois|três|tres|quatro|cinco|seis|sete|oito|nove|dez|\\d+) (anos|meses|dias|horas|semanas))"),"a de tempo passado → há");
-  regra(R("a (dois|três|tres|quatro|cinco|\\d+) (anos|meses|dias) atrás"),"a com atrás → há");
+  regra(R("a (dois|duas|três|tres|quatro|cinco|\\d+) (anos|meses|dias|horas|semanas) atrás"),"a com atrás → há");
   regra(R("há .{0,20}atrás"),"há com atrás é redundância: um dos dois");
   // onde/aonde: onde é lugar parado, aonde é movimento
   regra(R("aonde (você|voce|tu|ele|ela) (está|esta|mora|fica|estava|morava)"),"aonde sem movimento → onde");
@@ -660,7 +662,7 @@ function checarNormativa(texto,analise){
   regra(R("à [a-zà-ÿ]+(ar|er|ir|or)"),"sem crase antes de verbo: a partir, a fazer");
   regra(R("à (pé|cavalo|nado|bordo|prazo|vista|longe|distância)"),"sem crase: a pé, a cavalo");
   regra(R("(vou|vai|foi|ir|chegou|chegar|chega|voltei|voltou|volta|retornou) a (escola|praia|feira|igreja|cidade|loja|padaria|farmácia|farmacia|estação|estacao|reunião|reuniao|aula|festa|casa da|praça|praca)"),"crase: vou à escola, à praia, à feira");
-  regra(R("(voltei|voltou|cheguei|chegou|saí|saiu|começa|comeca|termina) (a|as) (uma|duas|três|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|\\d+) horas"),"crase nas horas: às três horas");
+  regra(R("(voltei|voltou|cheguei|chegou|saí|saiu|começa|comeca|termina) (a|as) (uma|duas|três|tres|quatro|cinco|seis|sete|oito|nove|dez|onze|doze|\\d+) horas(?! atrás)"),"crase nas horas: às três horas");
   regra(R("àquela hora"),"");
   // colocação pronominal: frase não começa com átono; palavra atrativa puxa o pronome para antes do verbo
   regra(/^\s*(me|te|se|lhe|nos|vos) [a-zà-ÿ]+/,"frase não começa com pronome átono na norma: disseram-me");
@@ -696,6 +698,11 @@ function checarNormativa(texto,analise){
   }
   regra(R("visar (o|a|os|as) (cargo|emprego|vaga)"),"visar ao cargo: regência com a");
   regra(R("implicar (em|na|no)"),"implicar alguma coisa, sem em");
+  // concordância sujeito-verbo
+  regra(R("nós (vai|foi|é|tem|faz|quer|pode|está|esta)"),"nós pede verbo no plural: nós vamos");
+  regra(R("eu (vai|foi|vamos|foram|temos)"),"eu pede primeira pessoa: eu vou");
+  regra(R("eles (vai|foi|é|tem|faz)"),"eles pede verbo no plural: eles vão");
+  regra(R("a gente (vamos|fomos|somos)"),"a gente pede verbo no singular: a gente vai");
   // concordância especial
   regra(R("fazem (dois|três|tres|quatro|cinco|seis|sete|oito|nove|dez|\\d+) (anos|meses|dias|horas|semanas)"),"fazem dois anos → faz dois anos");
   regra(R("haviam (muitos|muitas|poucos|poucas|vários|varias|várias|dois|duas|três|tres)"),"haviam muitos → havia muitos");
@@ -727,6 +734,8 @@ function concluirLogica(texto){
         if(/eu$/.test(x))cand.push(x.slice(0,-2)+"er");
         if(/iu$/.test(x))cand.push(x.slice(0,-2)+"ir");
         if(/am$/.test(x))cand.push(x.slice(0,-2)+"ar");
+        if(/z$/.test(x))cand.push(x+"ir",x.slice(0,-1)+"zir");
+        if(/s$/.test(x))cand.push(x.slice(0,-1)+"r");
         if(/em$/.test(x))cand.push(x.slice(0,-2)+"er",x.slice(0,-2)+"ir");
         return cand.some(c=>{const v=DICIONARIO_WIKI[c];return v&&v.some(e=>e[0]==="verbo");});
       };
@@ -992,9 +1001,11 @@ function comporDefinicao(termo,definicao,reconhecimento){
   const achada=analise.find(a=>a.palavra.toLowerCase()===String(termo).toLowerCase());
   const classe=achada&&achada.classe!=="desconhecida"?" ("+achada.classe+")":"";
   const lig=compararConceito(String(termo).toLowerCase(),definicao);
-  return cap(termo)+classe+": "+semPonto(definicao)+"."+(lig?" Liga com "+lig.nome+" por "+lig.iguais.join(", ")+".":"");
+  return cap(termo)+classe+": "+semPonto(definicao)+".";
 }
 function comporLicao(tema,definicao,fraseRecebida){
+  if(fraseRecebida&&fraseRecebida.includes("?")&&!/ensina|assimila/.test(fraseRecebida.toLowerCase()))
+    return cap(tema)+": "+semPonto(definicao)+".";
   const lig=compararConceito(String(tema).toLowerCase(),definicao);
   window.licaoAtual={tema,definicao:semPonto(definicao),assimilar:true,ligacao:lig?lig.nome:""};
   const chaves=chavesDe(definicao).slice(0,4);
@@ -1009,7 +1020,7 @@ function comporSaudacao(reconhecimento,perguntaBem){
   const hora=new Date().getHours();
   const periodo=hora<12?"Bom dia":hora<18?"Boa tarde":"Boa noite";
   const nome=reconhecimento.memoria.assimilados.length?"":"";
-  return perguntaBem?periodo+". "+EU.caminho.join(", ")+". E contigo?":periodo+".";
+  return perguntaBem?periodo+". Tudo bem. E contigo?":periodo+".";
 }
 function licaoAssimilacao(tema,definicao,fraseRecebida){return comporLicao(tema,definicao,fraseRecebida);}
 async function reconheceEncerramento(baixo){
@@ -1179,7 +1190,7 @@ async function razaoReconhece(captacao){
   for(const nome of teoriasNaFrase(baixo))conceitos[nome]=TEORIAS[nome].conceito;
   const identidade=/^(qual (é )?seu nome|qual (é )?teu nome|quem (é|e|és|es) (tu|você|voce)|quem (é|e) você|como (tu|você|voce) se chama)$/.test(baixo.replace(/^(oi|olá|ola|bom dia|boa tarde|boa noite)[, ]+/,""));
   let curta=null,encerramento=false;
-  if(!captacao.pergunta&&texto){
+  if(!captacao.pergunta&&texto&&!/^(ensina|ensine|assimila|assimile|corrige|explica)\b/.test(baixo)){
     curta=await respostaCurta(baixo);
     if(!curta)encerramento=await reconheceEncerramento(baixo);
   }
@@ -1457,6 +1468,7 @@ async function raciocinarRelacoes(reconhecimento,t){
   const cap=x=>x.charAt(0).toUpperCase()+x.slice(1);
   if(/conclus/.test(baixo)){
     const todas=props.map(p=>p.frase).join(". ")+".";
+    await Promise.all([...new Set(todas.toLowerCase().split(/[^a-zà-ÿ]+/).filter(Boolean).map(w=>semAcento(w)[0]).filter(l=>/^[a-z]$/.test(l)))].map(l=>carregarDic(l)));
     const c=concluirLogica(todas);
     if(c)return c;
   }
@@ -1470,7 +1482,7 @@ async function raciocinarRelacoes(reconhecimento,t){
   if(m){
     const x=norm(m[1]),y=norm(m[2]);
     const p=props.find(p=>{const f=norm(p.frase);return f.includes(x.split(" ").pop())&&f.includes(y.split(" ").pop());});
-    if(p)return "A ligação está no que foi dito: "+p.frase.charAt(0).toLowerCase()+p.frase.slice(1)+".";
+    if(p)return p.frase.charAt(0).toUpperCase()+p.frase.slice(1)+".";
   }
   if(/^por ?qu/.test(baixo)){
     const ep=extrairEstrutura(t);
@@ -1498,6 +1510,10 @@ async function raciocinarRelacoes(reconhecimento,t){
     const comprou=props.find(p=>p.inf==="comprar"&&norm(p.objeto).includes(alvo));
     if(m[1]==="sem"&&vendeu)return cap(vendeu.sujeito)+" ficou sem "+vendeu.objeto+": foi quem vendeu.";
     if(m[1]==="com"&&comprou)return cap(comprou.sujeito)+" ficou com "+comprou.objeto+": foi quem comprou.";
+    const transf=props.find(p=>["vender","emprestar","dar","entregar","passar"].includes(p.inf)&&norm(p.objeto).includes(alvo));
+    const dest=transf&&(transf.frase.match(/\bpara (?:o |a |os |as )?([A-ZÀ-Þ][a-zà-öø-ÿ]+|[a-zà-öø-ÿ]+)/)||[])[1];
+    if(m[1]==="com"&&transf&&dest)return cap(dest)+" ficou com "+transf.objeto+".";
+    if(m[1]==="sem"&&transf&&dest)return cap(transf.sujeito)+" ficou sem "+transf.objeto+".";
     if(m[1]==="com"&&vendeu&&!comprou)return "Não sei quem comprou "+vendeu.objeto+"; só sei que "+vendeu.sujeito+" vendeu.";
     if(m[1]==="sem"&&comprou&&!vendeu)return "Não sei de quem "+comprou.sujeito+" comprou "+comprou.objeto+".";
   }
@@ -1531,11 +1547,28 @@ async function raciocinarRelacoes(reconhecimento,t){
       for(const w of String(a.definicao||"").split(/[^a-zà-öø-ÿ-]+/i))if(w.length>3)liga(tema,w,frase);
       if(a.ligacao)liga(tema,a.ligacao,frase);
     }
-    const fila=[[x,[]]],vistos=new Set([x]);let caminho=null;
-    while(fila.length){const [atual,passos]=fila.shift();if(atual===y){caminho=passos;break;}for(const e of nos.get(atual)||[])if(!vistos.has(e.b)){vistos.add(e.b);fila.push([e.b,[...passos,e.frase]]);}}
+    const expandidos=new Set();
+    for(let rodada=0;rodada<3;rodada++){
+      const palavrasNos=[...nos.keys()].filter(w=>w.length>3&&!expandidos.has(w));
+      palavrasNos.forEach(w=>expandidos.add(w));
+      const letras=[...new Set(palavrasNos.map(w=>semAcento(w)[0]).filter(l=>/^[a-z]$/.test(l)))];
+      if(!letras.length)break;
+      await Promise.all(letras.map(l=>carregarDic(l)));
+      let novos=0;
+      for(const w of palavrasNos){
+        const v=DICIONARIO_WIKI[w]||DICIONARIO_WIKI[w.replace(/a$/,"o")]||DICIONARIO_WIKI[w.replace(/s$/,"")];
+        if(v)for(const [classe,sentidos] of v)for(const sentido of sentidos){
+          const frase=w+": "+sentido;
+          for(const u of sentido.split(/[^a-zà-öø-ÿ-]+/i))if(u.length>3){liga(w,u,frase);novos++;}
+        }
+      }
+      if(!novos)break;
+    }
+    const fila=[[norm(x),[]]],vistos=new Set([norm(x)]);let caminho=null;
+    while(fila.length){const [atual,passos]=fila.shift();if(atual===norm(y)){caminho=passos;break;}for(const e of nos.get(atual)||[])if(!vistos.has(e.b)){vistos.add(e.b);fila.push([e.b,[...passos,e.frase]]);}}
     if(caminho&&caminho.length){
       const passos=[...new Set(caminho)];
-      const ultimo=passos[passos.length-1];
+      const ultimo=passos.find(f=>norm(f).startsWith(norm(x)+":")||norm(f).startsWith(norm(y)+":"))||passos[passos.length-1];
       const definicao=passos.length===1?ultimo:(ultimo.includes(": ")?ultimo.split(": ").slice(1).join(": "):ultimo);
       return definicao.charAt(0).toUpperCase()+definicao.slice(1).replace(/\.$/,"")+".";
     }
@@ -1551,6 +1584,8 @@ async function decisaoConversa(reconhecimento){
   if(origem==="olhos")return decisaoOlhos(reconhecimento);
   if(origem==="ouvido")return decisaoOuvido(reconhecimento);
   if(reconhecimento.captacao.texto.includes("?")){const rel0=await raciocinarRelacoes(reconhecimento,reconhecimento.captacao.texto.trim());if(rel0)return rel0;}
+  const mCorrige=reconhecimento.captacao.texto.match(/^corrige:?\s+(.+)$/i);
+  if(mCorrige){const erros=checarNormativa(mCorrige[1],reconhecimento.analise);return erros.length?"Gramática normativa: "+erros.join("; ")+".":"Gramática normativa: certa nesta frase.";}
   const teoria=decisaoTeoria(reconhecimento);
   if(teoria)return teoria;
   const texto=reconhecimento.captacao.texto;
@@ -1562,7 +1597,7 @@ async function decisaoConversa(reconhecimento){
   if(/não perguntei|nao perguntei|não te perguntei/.test(baixo))return "Parei em \""+t+"\".";
   {const palavrasSaudacao=baixo.split(/[^a-zà-ÿ]+/).filter(Boolean);
   const saudacao=palavrasSaudacao.some(w=>["oi","olá","ola"].includes(w))||/(bom dia|boa tarde|boa noite)/.test(baixo);
-  const perguntaBem=/tudo bem|como (você|voce|tu) (está|esta|estás|estas)/.test(baixo);
+  const perguntaBem=/tudo bem|como (você|voce|tu) (está|esta|estás|estas)|como vai/.test(baixo);
   if(saudacao&&palavrasSaudacao.length<=6&&(!t.includes("?")||perguntaBem))return comporSaudacao(reconhecimento,perguntaBem);}
   if(/\bnão (entendi|compreendi|percebi)\b|\bnao (entendi|compreendi|percebi)\b/.test(baixo))return "Qual parte de \""+t+"\" não entendeste?";
   if(/\bnão (foi|é) isso\b|\bnao (foi|e) isso\b|\b(tu|você|voce) errou\b|\bestá errado\b|\besta errado\b/.test(baixo))return "Reconheci o erro em \""+t+"\". Corrige aí.";
@@ -1575,7 +1610,7 @@ async function decisaoConversa(reconhecimento){
     if(baixo==="tudo bem")return "Tudo bem. E contigo?";
     const sentimento=reconhecimento.sentimento;
     const tomComposto=comporSentimento(reconhecimento);
-    if(tomComposto&&(sentimento.tipo!=="positivo"||baixo.split(/\s+/).length>=2))return tomComposto;
+    if(tomComposto&&!/^(ensina|ensine|assimila|assimile|corrige|explica)\b/.test(baixo)&&!window.licaoAtual&&(sentimento.tipo!=="positivo"||baixo.split(/\s+/).length>=2))return tomComposto;
     if(reconhecimento.respostaCurta)return reconhecimento.respostaCurta;
     if(reconhecimento.encerramento)return "Tá ok.";
   }
@@ -1606,7 +1641,7 @@ async function decisaoConversa(reconhecimento){
   if(/como (tu|você|voce) (te |se )?(sente|sentindo)|o que (tu|você|voce) sente|teu sentimento|seu sentimento/.test(baixo))return cap(EU.natureza)+": "+EU.caminho.join(", ")+". O sentimento que reconheço é o das tuas palavras"+(reconhecimento.sentimento.palavras.length?" ("+reconhecimento.sentimento.palavras.join(", ")+")":"")+"; sentimento próprio não tenho.";
   {const palavrasSaudacao=baixo.split(/[^a-zà-ÿ]+/).filter(Boolean);
   const saudacao=palavrasSaudacao.some(w=>["oi","olá","ola"].includes(w))||/(bom dia|boa tarde|boa noite)/.test(baixo);
-  const perguntaBem=/tudo bem|como (você|voce|tu) (está|esta|estás|estas)/.test(baixo);
+  const perguntaBem=/tudo bem|como (você|voce|tu) (está|esta|estás|estas)|como vai/.test(baixo);
   if(saudacao&&palavrasSaudacao.length<=6&&(!t.includes("?")||perguntaBem))return comporSaudacao(reconhecimento,perguntaBem);
   if(perguntaBem&&palavrasSaudacao.length<=6)return comporSaudacao(reconhecimento,true);}
   if(/^(tudo bem|como você está|como voce esta|como estás|como estas)$/.test(baixo))return "Estou funcionando.";
@@ -1648,10 +1683,10 @@ async function decisaoConversa(reconhecimento){
   if(termoInfo&&conceitoGuardado(termoInfo))return comporDefinicao(termoInfo,conceitoGuardado(termoInfo),reconhecimento);
     if(/física quântica|fisica quantica|quântica|quantica/.test(baixo)&&/ensina|ensine|aprende|aprender|explica/.test(baixo))return comporLicao("física quântica",TEORIAS["física quântica"].conceito,t);
     if(/raciocínio|raciocinio/.test(baixo)&&/desenvolver|ensina|ensine|máximo|maximo/.test(baixo))return comporLicao("raciocínio ao máximo",TEORIAS["raciocínio ao máximo"].conceito,t);
-    if(/platão|platao/.test(baixo)&&/aristóteles|aristoteles/.test(baixo))return comporLicao("Platão e Aristóteles",TEORIAS["platão e aristóteles"].conceito,t);
+    if(/platão|platao/.test(baixo)&&/aristóteles|aristoteles/.test(baixo))return /ensina|assimila/.test(baixo)?comporLicao("Platão e Aristóteles",TEORIAS["platão e aristóteles"].conceito,t):cap(TEORIAS["platão e aristóteles"].conceito)+"." ;
     if(/unidade da realidade/.test(baixo))return comporLicao("unidade da realidade",TEORIAS["unidade da realidade"].conceito,t);
     if(/quatro discursos|4 discursos/.test(baixo))return comporLicao("quatro discursos",TEORIAS["quatro discursos"].conceito,t);
-    if(/doze camadas|12 camadas|camadas da personalidade/.test(baixo))return comporLicao("doze camadas",TEORIAS["doze camadas"].conceito,t);
+    if(/doze camadas|12 camadas|camadas da personalidade/.test(baixo))return /ensina|assimila/.test(baixo)?comporLicao("doze camadas",TEORIAS["doze camadas"].conceito,t):"Doze camadas: "+TEORIAS["doze camadas"].conceito+"." ;
     if(/inteligência artificial|inteligencia artificial/.test(baixo))return comporLicao("inteligência artificial","sou "+EU.natureza+"; "+EU.caminho.join(", ")+": "+EU.ordem,t);
     if(/método|metodo/.test(baixo)&&/leitura|filosofia|filósofos|filosofos|estudo/.test(baixo))return comporLicao("método de leitura",TEORIAS["método de leitura"].conceito,t);
     if(/bíblia|biblia/.test(baixo)&&/ensina|ensine|ler|explica/.test(baixo))return comporLicao("leitura da bíblia",TEORIAS["leitura da bíblia"].conceito,t);
@@ -1689,12 +1724,12 @@ async function decisaoConversa(reconhecimento){
   if(window.licaoAtual&&!/^(ensina|ensine|explica|assimila)/.test(baixo)){
     const l=window.licaoAtual;
     const chaves=chavesDe(l.definicao);
-    const palavrasBaixo=baixo.split(/[^a-zà-ÿ]+/).filter(Boolean);const bateu=chaves.filter(w=>palavrasBaixo.some(x=>x.slice(0,4)===w.slice(0,4)));
+    const palavrasBaixo=baixo.split(/[^a-zà-ÿ]+/).filter(Boolean);const bateu=chaves.filter(w=>palavrasBaixo.some(x=>x.slice(0,4)===w.slice(0,4)));const usoProprio=palavrasBaixo.length>=5&&palavrasBaixo.some(w=>["como","quando","porque","para","meu","minha","seu","sua","quem"].includes(w));
     if(l.assimilar){
       const usaTema=baixo.includes(l.tema);
       const palavras=baixo.split(/[^a-zà-ÿ]+/).filter(Boolean);
       if(/não sei|nao sei/.test(baixo))return "Exemplo montado do conceito: \""+cap(l.tema)+" aparece quando "+(chaves.slice(0,3).join(", ")||l.tema)+" se ligam na mesma frase.\" Agora a tua frase com "+l.tema+".";
-      if(usaTema&&palavras.length>=4&&bateu.length){
+      if(usaTema&&palavras.length>=4&&(bateu.length||usoProprio)){
         window.licaoAtual=null;
         const lig=assimilarConceito(l.tema,l.definicao,t);
         return "Assimilado. "+l.tema.charAt(0).toUpperCase()+l.tema.slice(1)+" ficou ligado"+(lig?" a "+lig.nome:"")+" e guardado pelo uso, não decorado.";
