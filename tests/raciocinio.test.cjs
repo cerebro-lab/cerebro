@@ -51,7 +51,7 @@ test('treino: frases novas de assuntos diferentes',async()=>{
   assert.match(await diz('Paciência é esperar sem perder a calma quando a fila demora.'),/Assimilado/i);
 });
 test('sexo, feminino, masculino e gênero sem misturar',async()=>{
-  assert.match(await diz('O que é sexo?'),/biológica/i);
+  assert.match(await diz('O que é sexo?'),/macho ou fêmea/i);
   assert.match(await diz('O que é feminino?'),/sexo feminino/i);
   assert.match(await diz('O que é masculino?'),/sexo masculino/i);
   assert.match(await diz('O que é gênero?'),/gramática/i);
