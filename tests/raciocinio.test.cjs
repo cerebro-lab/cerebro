@@ -56,3 +56,7 @@ test('sexo, feminino, masculino e gênero sem misturar',async()=>{
   assert.match(await diz('O que é masculino?'),/sexo masculino/i);
   assert.match(await diz('O que é gênero?'),/gramática/i);
 });
+test('classificação: feminino/masculino adjetivo, homem/mulher/sexo substantivo',async()=>{
+  assert.match(await diz('O que é homem?'),/sexo masculino/i);
+  assert.match(await diz('O que é mulher?'),/sexo feminino/i);
+});

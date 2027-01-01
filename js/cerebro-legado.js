@@ -116,7 +116,7 @@ function classificar(palavra,frase){
   const p=palavra.toLowerCase();
   if(APRENDIDAS[p])return{classe:APRENDIDAS[p][0],detalhe:APRENDIDAS[p][1]};
   if(CODIFICACAO[p])return{classe:CODIFICACAO[p].split(/[: ]/)[0],detalhe:CODIFICACAO[p]};
-  if(CONCEITOS_COMUNS[p]&&!VERBOS[p])return{classe:ADJETIVOS.has(p)?"adjetivo":"substantivo",detalhe:CONCEITOS_COMUNS[p]};
+  if(CONCEITOS_COMUNS[p]&&!VERBOS[p]){const g=p==="sexo"||p==="homem"?" masculino":p==="mulher"?" feminino":"";return{classe:(ADJETIVOS.has(p)||p==="feminino"||p==="masculino")?"adjetivo":"substantivo"+g,detalhe:CONCEITOS_COMUNS[p]};}
   const wiki=verbeteWiki(p);
   if(wiki && !VERBOS[p]) return {classe:wiki[0]||"substantivo",detalhe:wiki[1]||""};
   // Contexto decide palavra ambígua
