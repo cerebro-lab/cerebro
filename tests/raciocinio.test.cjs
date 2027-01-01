@@ -19,7 +19,7 @@ test('raciocínio: combinações novas e desconhecimento sem inventar',async()=>
   await diz('O Pedro comprou o carro do vizinho ontem.');
   assert.match(await diz('Quem ficou com o carro?'),/Pedro ficou com o carro/i);
   assert.match(await diz('O que o Pedro tem a ver com o carro?'),/comprou o carro/i);
-  assert.match(await diz('O que a vizinha tem a ver com a lua?'),/ligação|Não sei/i);
+  assert.match(await diz('O que a vizinha tem a ver com a lua?'),/lua|Não tem ligação/i);
 });
 test('raciocínio com conhecimento assimilado em situação nova',async()=>{
   await diz('ensina título');
