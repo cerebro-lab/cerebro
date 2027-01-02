@@ -68,3 +68,12 @@ test('etimologia: latim, outra língua, hipótese e sem evidência',async()=>{
   assert.match(await diz('Qual é a origem de bacalhau?'),/\(1\).*\(2\)/s);
   assert.match(await diz('Qual é a etimologia de xablauzinho?'),/não invento/i);
 });
+
+test('auditoria etimológica: fila por língua, pendente, alternativas separadas', () => {
+  const fs = require('node:fs');
+  const grego = JSON.parse(fs.readFileSync(new URL('../auditoria/grego.json', `file://${__filename}`).pathname, 'utf8'));
+  assert.ok(grego.length > 1000);
+  assert.ok(grego.every(x => x.estado === 'pendente' && Array.isArray(x.fontes) && x.alternativa >= 1));
+  const latim = JSON.parse(fs.readFileSync(new URL('../auditoria/latim.json', `file://${__filename}`).pathname, 'utf8'));
+  assert.ok(latim.length > grego.length);
+});
