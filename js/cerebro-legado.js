@@ -793,7 +793,7 @@ function mostrarConversa(){
   caixa.innerHTML=historicoConversa.map(m=>"<p><b>"+(m.de==="tu"?"Tu:":"Cérebro:")+"</b> "+escapar(m.texto).replace(/\n/g,"<br>")+"</p>").join("");
 }
 const INFORMATICA={
-"sensor de segurança":"capta a presença na zona de risco e só libera a ação quando a zona está livre; a máquina não sabe, o sensor capta e o programa decide",
+"sensor de segurança":"capta presença na zona de risco e só libera a ação com a zona livre",
 "imagem borrada":"imagem sem nitidez; tratar em código realça borda e contraste para recuperar leitura, sem inventar o que não está na imagem",
 "processamento de imagem":"tratar a imagem em código: contraste, borda, nitidez e leitura de texto, a partir do que foi captado",
 "informática":"estudo e uso do computador para guardar, tratar e transmitir informação",
