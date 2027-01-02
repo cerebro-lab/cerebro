@@ -64,5 +64,7 @@ test('etimologia: latim, outra língua, hipótese e sem evidência',async()=>{
   assert.match(await diz('Qual é a origem de excerto?'),/latim excerptu/i);
   assert.match(await diz('De onde vem pelúcia?'),/italiano peluzzo/i);
   assert.match(await diz('Qual é a etimologia de abdominal?'),/^Hipótese etimológica/i);
+  assert.match(await diz('Qual é a origem de bode?'),/^Origem não determinada/i);
+  assert.match(await diz('Qual é a origem de bacalhau?'),/\(1\).*\(2\)/s);
   assert.match(await diz('Qual é a etimologia de xablauzinho?'),/não invento/i);
 });

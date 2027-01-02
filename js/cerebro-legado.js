@@ -1602,8 +1602,13 @@ async function responderEtimologia(texto){
   if(!reg||!reg[0]||!reg[0].length)
     return "Não tenho origem documentada de \""+palavra+"\" na base. Sem evidência, não invento etimologia.";
   const textos=reg[0].map(x=>x.replace(/⁽[^⁾]*⁾/g,"").replace(/^[:\s]+/,"").trim());
-  const hipotese=textos.some(x=>/provavelmente|talvez|hipótese|hipotese|origem incerta|origem desconhecida|não se sabe|nao se sabe/i.test(x));
-  let resp=(hipotese?"Hipótese etimológica de \"":"Origem documentada de \"")+palavra+"\": "+textos.join(" ");
+  // Três estados, sem misturar: origem documentada; hipótese (provavelmente/talvez,
+  // com origem proposta); origem não determinada (incerta/desconhecida — não é hipótese
+  // fechada, mesmo quando alternativas são citadas). Alternativas ficam separadas.
+  const indeterminada=textos.some(x=>/origem (incerta|desconhecida|não determinada|nao determinada)/i.test(x));
+  const hipotese=!indeterminada&&textos.some(x=>/provavelmente|talvez|hipótese|hipotese/i.test(x));
+  const rotulo=indeterminada?"Origem não determinada de \"":hipotese?"Hipótese etimológica de \"":"Origem documentada de \"";
+  let resp=rotulo+palavra+"\": "+textos.map((x,i)=>(textos.length>1?"("+(i+1)+") ":"")+x).join(" ");
   if(reg[1])resp+=" Pronúncia atual: "+reg[1]+".";
   return resp;
 }
