@@ -1576,6 +1576,38 @@ async function raciocinarRelacoes(reconhecimento,t){
   }
   return null;
 }
+// Etimologia documentada (Wikcionário, CC BY-SA): origem latina ou de outra língua,
+// forma original e significado quando registrados, evolução até o português e
+// pronúncia atual. Hipótese é dita como hipótese; sem evidência, não inventa.
+const ETIMO={};const letrasEtimo=new Set();const carregamentosEtimo=new Map();
+async function carregarEtimo(l){
+  if(!l||letrasEtimo.has(l))return;
+  if(carregamentosEtimo.has(l))return carregamentosEtimo.get(l);
+  const tarefa=(async()=>{try{
+    const r=await fetch("etimo/"+l+".json");
+    if(!r||!r.ok)throw new Error("etimologia: "+l);
+    const dados=await r.json();
+    Object.assign(ETIMO,dados);letrasEtimo.add(l);return dados;
+  }catch(e){console.error(e);return undefined;}finally{carregamentosEtimo.delete(l);}})();
+  carregamentosEtimo.set(l,tarefa);return tarefa;
+}
+async function responderEtimologia(texto){
+  const t=texto.trim().toLowerCase().replace(/[.!?]+$/,"");
+  const m=t.match(/^(?:qual (?:é )?a (?:origem|etimologia)(?: da palavra)?|de onde (?:vem|veio)|qual (?:é )?o étimo)(?: de| da| do)?\s+(?:a |o |uma |um )?([a-zà-öø-ÿ-]+)$/)
+    ||t.match(/^etimologia(?: de| da| do)?\s+(?:a |o )?([a-zà-öø-ÿ-]+)$/);
+  if(!m)return null;
+  const palavra=m[1];
+  await carregarEtimo(semAcento(palavra)[0]);
+  const reg=ETIMO[palavra];
+  if(!reg||!reg[0]||!reg[0].length)
+    return "Não tenho origem documentada de \""+palavra+"\" na base. Sem evidência, não invento etimologia.";
+  const textos=reg[0].map(x=>x.replace(/⁽[^⁾]*⁾/g,"").replace(/^[:\s]+/,"").trim());
+  const hipotese=textos.some(x=>/provavelmente|talvez|hipótese|hipotese|origem incerta|origem desconhecida|não se sabe|nao se sabe/i.test(x));
+  let resp=(hipotese?"Hipótese etimológica de \"":"Origem documentada de \"")+palavra+"\": "+textos.join(" ");
+  if(reg[1])resp+=" Pronúncia atual: "+reg[1]+".";
+  return resp;
+}
+
 async function decisaoConversa(reconhecimento){
   const origem=reconhecimento.captacao.origem;
   if(origem==="analise")return decisaoAnalise(reconhecimento);
@@ -1584,6 +1616,7 @@ async function decisaoConversa(reconhecimento){
   if(origem==="olhos")return decisaoOlhos(reconhecimento);
   if(origem==="ouvido")return decisaoOuvido(reconhecimento);
   if(reconhecimento.captacao.texto.includes("?")){const rel0=await raciocinarRelacoes(reconhecimento,reconhecimento.captacao.texto.trim());if(rel0)return rel0;}
+  const etimo=await responderEtimologia(reconhecimento.captacao.texto);if(etimo)return etimo;
   const mCorrige=reconhecimento.captacao.texto.match(/^corrige:?\s+(.+)$/i);
   if(mCorrige){const erros=checarNormativa(mCorrige[1],reconhecimento.analise);return erros.length?"Gramática normativa: "+erros.join("; ")+".":"Gramática normativa: certa nesta frase.";}
   const teoria=decisaoTeoria(reconhecimento);

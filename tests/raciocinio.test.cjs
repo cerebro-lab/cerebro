@@ -60,3 +60,9 @@ test('classificação: feminino/masculino adjetivo, homem/mulher/sexo substantiv
   assert.match(await diz('O que é homem?'),/sexo masculino/i);
   assert.match(await diz('O que é mulher?'),/sexo feminino/i);
 });
+test('etimologia: latim, outra língua, hipótese e sem evidência',async()=>{
+  assert.match(await diz('Qual é a origem de excerto?'),/latim excerptu/i);
+  assert.match(await diz('De onde vem pelúcia?'),/italiano peluzzo/i);
+  assert.match(await diz('Qual é a etimologia de abdominal?'),/^Hipótese etimológica/i);
+  assert.match(await diz('Qual é a etimologia de xablauzinho?'),/não invento/i);
+});
