@@ -2010,3 +2010,32 @@ async function carregarDic(l){
   carregamentosDicEmCurso.set(l,tarefa);
   return tarefa;
 }
+
+// --- Código de verdade, não definição: sensor e imagem ---
+// Sensor de segurança: capta presença; razão decide; mão só age com zona livre.
+function decidirZonaSegura(presencaNaZona){
+  return presencaNaZona ? {libera:false,motivo:"presença na zona de risco"} : {libera:true,motivo:"zona livre"};
+}
+// Processamento de imagem em código: nitidez por convolução (kernel de sharpen)
+// sobre pixels RGBA. Recupera borda do que foi captado; não inventa pixel.
+function nitidezPixels(dados,largura,altura,forca){
+  const f=forca==null?1:forca, saida=new Uint8ClampedArray(dados);
+  const k=[0,-f,0,-f,1+4*f,-f,0,-f,0];
+  for(let y=1;y<altura-1;y++)for(let x=1;x<largura-1;x++){
+    for(let c=0;c<3;c++){
+      let soma=0,ki=0;
+      for(let dy=-1;dy<=1;dy++)for(let dx=-1;dx<=1;dx++)
+        soma+=dados[((y+dy)*largura+(x+dx))*4+c]*k[ki++];
+      saida[(y*largura+x)*4+c]=soma;
+    }
+  }
+  return saida;
+}
+// Contraste em código: afasta cada canal da média, sem criar informação nova.
+function contrastePixels(dados,fator){
+  const f=fator==null?1.4:fator, saida=new Uint8ClampedArray(dados);
+  for(let i=0;i<dados.length;i+=4)for(let c=0;c<3;c++)
+    saida[i+c]=(dados[i+c]-128)*f+128;
+  return saida;
+}
+if(typeof module!=="undefined"&&module.exports)module.exports={decidirZonaSegura,nitidezPixels,contrastePixels};

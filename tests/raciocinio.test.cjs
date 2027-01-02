@@ -77,3 +77,17 @@ test('auditoria etimológica: fila por língua, pendente, alternativas separadas
   const latim = JSON.parse(fs.readFileSync(new URL('../auditoria/latim.json', `file://${__filename}`).pathname, 'utf8'));
   assert.ok(latim.length > grego.length);
 });
+
+test('código de verdade: sensor decide e imagem é tratada', () => {
+  const fs=require('node:fs'),vm=require('node:vm');
+  const src=fs.readFileSync(new URL('../js/cerebro-legado.js',`file://${__filename}`).pathname,'utf8');
+  const ctx={module:{exports:{}},console};vm.createContext(ctx);vm.runInContext(src.slice(src.indexOf('// --- Código de verdade')),ctx);
+  const {decidirZonaSegura,nitidezPixels,contrastePixels}=ctx.module.exports;
+  assert.equal(decidirZonaSegura(true).libera,false);
+  assert.equal(decidirZonaSegura(false).libera,true);
+  const px=new Uint8ClampedArray(3*3*4).fill(100);px[(1*3+1)*4]=200;
+  const nit=nitidezPixels(px,3,3,1);
+  assert.ok(nit[(1*3+1)*4]>200); // centro realçado
+  const con=contrastePixels(new Uint8ClampedArray([200,200,200,255]),1.4);
+  assert.ok(con[0]>200);
+});
