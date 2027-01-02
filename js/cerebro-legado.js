@@ -1257,9 +1257,13 @@ function vozFala(texto){
   try{
     if(!window.speechSynthesis||!texto)return false;
     speechSynthesis.cancel();
-    const fala=new SpeechSynthesisUtterance(String(texto).replace(/\n/g," "));
-    fala.lang="pt-BR";
-    speechSynthesis.speak(fala);
+    const voz=(speechSynthesis.getVoices()||[]).find(v=>/^pt[-_]BR/i.test(v.lang))||(speechSynthesis.getVoices()||[]).find(v=>/^pt/i.test(v.lang));
+    for(const frase of prepararFala(texto).frases){
+      const fala=new SpeechSynthesisUtterance(frase);
+      fala.lang="pt-BR";fala.rate=1.05;
+      if(voz)fala.voice=voz;
+      speechSynthesis.speak(fala);
+    }
     return true;
   }catch(e){return false;}
 }
@@ -1276,6 +1280,11 @@ async function maoExecuta(reconhecimento,decisao){
       if(navigator.geolocation)navigator.geolocation.getCurrentPosition(
         pos=>processarEntrada({origem:"sensores",dados:{nome:"Localização",valor:pos.coords.latitude.toFixed(5)+", "+pos.coords.longitude.toFixed(5),anunciar:true,origemPedido:reconhecimento.captacao.origem}}),
         ()=>processarEntrada({origem:"sensores",dados:{nome:"Localização",valor:"não permitida",anunciar:true,origemPedido:reconhecimento.captacao.origem}}));
+    }
+    else if(acao.tipo==="video"){
+      const url=await gerarVideoCanvas(acao.cenas);
+      const caixa=document.getElementById("historicoConversa");
+      if(caixa&&caixa.insertAdjacentHTML)caixa.insertAdjacentHTML("beforeend",url?'<div><a href="'+url+'" download="cerebro-video.webm">Baixar vídeo</a></div>':"<div>Vídeo não montou neste navegador.</div>");
     }
     else if(acao.tipo==="autorretrato"){
       const caixa=document.getElementById("historicoConversa");
@@ -1409,7 +1418,7 @@ function decisaoSensor(reconhecimento){
 function decisaoOlhos(reconhecimento){
   const dados=reconhecimento.captacao.dados;
   const luz=dados.brilho>=170?"claro":dados.brilho>=80?"meia-luz":"escuro";
-  const texto="Olhos captaram: "+dados.largura+"×"+dados.altura+", "+luz+", cor média "+dados.cor+". Capto luz e cor; objeto eu ainda não reconheço sem conceito ligado à imagem.";
+  const texto="Olhos captaram: "+dados.largura+"×"+dados.altura+", "+luz+", cor média "+dados.cor+(dados.nitidez!=null?", nitidez "+dados.nitidez:"")+(dados.borrado?", imagem borrada tratada em código":"")+". Capto e trato a imagem; objeto e texto da imagem eu ainda não reconheço sem conceito ligado a ela.";
   leituras["Visão"]=luz+", cor média "+dados.cor;
   mostrarLeituras();
   adicionarConversa("Cérebro",texto);
@@ -1671,6 +1680,12 @@ async function decisaoConversa(reconhecimento){
   if(/\bonde (eu )?estou\b|\bminha localização\b/.test(baixo)){reconhecimento.acoes.push({tipo:"localizacao"});return "Vendo…";}
   if(/\bvibra\b/.test(baixo)){reconhecimento.acoes.push({tipo:"vibrar",ms:200});return "Vibrei.";}
   if(/\blanterna\b/.test(baixo)){reconhecimento.acoes.push({tipo:"lanterna"});return "Lanterna.";}
+  {const mVideo=baixo.match(/^(?:faz|faça|cria|crie|gera|gere|monta|monte)(?: um| o)? v[ií]deo sobre (.+)$/);
+   if(mVideo){const tema=mVideo[1].trim();const def=conceitoGuardado(tema)||significadoDe(tema);
+     const cenas=[{texto:tema.charAt(0).toUpperCase()+tema.slice(1)}];
+     if(def)cenas.push({texto:def.charAt(0).toUpperCase()+def.slice(1)+"."});
+     reconhecimento.acoes.push({tipo:"video",cenas});
+     return "Montando vídeo sobre "+tema+" em código, cena por cena.";}}
   if(/qual (é )?o meu tom|tom do que eu disse|meu sentimento/.test(baixo)){
     const antes=[...historicoConversa].reverse().find(m=>m.de==="tu");
     const tom=analisarSentimento(antes?antes.texto:t);
@@ -1965,16 +1980,14 @@ async function ligarOlhos(){
     await video.play();
     await new Promise(r=>setTimeout(r,400));
     const tela=document.createElement("canvas");
-    tela.width=64;tela.height=64;
+    tela.width=320;tela.height=240;
     const ctx=tela.getContext("2d");
-    ctx.drawImage(video,0,0,64,64);
-    const px=ctx.getImageData(0,0,64,64).data;
-    let r=0,g=0,b=0,n=0;
-    for(let i=0;i<px.length;i+=16){r+=px[i];g+=px[i+1];b+=px[i+2];n++;}
-    r=Math.round(r/n);g=Math.round(g/n);b=Math.round(b/n);
-    const brilho=Math.round(0.299*r+0.587*g+0.114*b);
+    ctx.drawImage(video,0,0,320,240);
+    const quadro=ctx.getImageData(0,0,320,240);
+    const tratado=tratarQuadro(quadro.data,320,240);
+    const analise=tratado.analiseDepois;
     fluxo.getTracks().forEach(t=>t.stop());
-    await processarEntrada({origem:"olhos",dados:{largura:video.videoWidth||64,altura:video.videoHeight||64,brilho,cor:"rgb("+r+","+g+","+b+")"}});
+    await processarEntrada({origem:"olhos",dados:{largura:video.videoWidth||320,altura:video.videoHeight||240,brilho:analise.brilho,cor:analise.cor,nitidez:analise.nitidez,borrado:tratado.analiseAntes.borrado,tratou:tratado.tratou}});
   }catch(e){
     await processarEntrada({origem:"sensores",dados:{nome:"Visão",valor:"câmera não permitida",anunciar:true}});
   }
@@ -2070,4 +2083,74 @@ function decidirDominio(entrada,opcoes){
 function filtrarPedidos(pedidos,opcoes){
   return (pedidos||[]).map(p=>decidirDominio(p,opcoes));
 }
-if(typeof module!=="undefined"&&module.exports)module.exports={decidirZonaSegura,nitidezPixels,contrastePixels,normalizarDominio,decidirDominio,filtrarPedidos,DOMINIOS_ANUNCIO_PADRAO};
+// Olhos em código: analisa o quadro captado (luz, cor, nitidez) e trata
+// imagem borrada com contraste+nitidez, medindo antes e depois.
+function analisarQuadro(dados,largura,altura){
+  let r=0,g=0,b=0,n=0;
+  for(let i=0;i<dados.length;i+=4){r+=dados[i];g+=dados[i+1];b+=dados[i+2];n++;}
+  r=Math.round(r/n);g=Math.round(g/n);b=Math.round(b/n);
+  let dif=0,m=0;
+  for(let y=0;y<altura;y++)for(let x=1;x<largura;x++){
+    const i=(y*largura+x)*4,j=i-4;
+    dif+=Math.abs(dados[i]-dados[j])+Math.abs(dados[i+1]-dados[j+1])+Math.abs(dados[i+2]-dados[j+2]);m++;
+  }
+  const nitidez=m?Math.round((dif/m)*10)/10:0;
+  return{brilho:Math.round(0.299*r+0.587*g+0.114*b),cor:"rgb("+r+","+g+","+b+")",nitidez,borrado:nitidez<12};
+}
+function tratarQuadro(dados,largura,altura){
+  const antes=analisarQuadro(dados,largura,altura);
+  if(!antes.borrado)return{dados,analiseAntes:antes,analiseDepois:antes,tratou:false};
+  const tratados=nitidezPixels(contrastePixels(dados,1.4),largura,altura,1);
+  return{dados:tratados,analiseAntes:antes,analiseDepois:analisarQuadro(tratados,largura,altura),tratou:true};
+}
+// Voz em código: prepara o texto para falar — limpa marcação, divide em
+// frases curtas e estima o tempo de fala pelo tamanho.
+function prepararFala(texto){
+  const limpo=String(texto==null?"":texto).replace(/https?:\/\/\S+/g,"link").replace(/[*_#>`]/g,"").replace(/\s+/g," ").trim();
+  const frases=[];
+  for(const parte of limpo.split(/(?<=[.!?])\s+/)){
+    let resto=parte.trim();
+    while(resto.length>180){let corte=resto.lastIndexOf(" ",180);if(corte<60)corte=180;frases.push(resto.slice(0,corte).trim());resto=resto.slice(corte).trim();}
+    if(resto)frases.push(resto);
+  }
+  const caracteres=frases.join(" ").length;
+  return{frases,caracteres,segundosEstimados:Math.round((caracteres/14)*10)/10};
+}
+// Vídeo em código: planeja cenas com tempo pela fala e monta o vídeo no
+// navegador (canvas + MediaRecorder). Sem navegador que grave, devolve null.
+function planejarVideo(cenas,opcoes){
+  const o=opcoes||{};let inicio=0;
+  const planejadas=(cenas||[]).map((cena,i)=>{
+    const texto=String((cena&&cena.texto)||"").trim();
+    const duracao=Math.max(2,prepararFala(texto).segundosEstimados+0.5);
+    const planejada={ordem:i+1,texto,inicio:Math.round(inicio*10)/10,duracao:Math.round(duracao*10)/10,fim:Math.round((inicio+duracao)*10)/10};
+    inicio+=duracao;return planejada;
+  });
+  return{cenas:planejadas,duracaoTotal:Math.round(inicio*10)/10,largura:o.largura||720,altura:o.altura||1280,fps:o.fps||30};
+}
+async function gerarVideoCanvas(cenas){
+  try{
+    if(typeof document==="undefined"||typeof MediaRecorder==="undefined")return null;
+    const plano=planejarVideo(cenas);
+    const tela=document.createElement("canvas");tela.width=plano.largura;tela.height=plano.altura;
+    if(!tela.captureStream)return null;
+    const ctx=tela.getContext("2d");
+    const gravador=new MediaRecorder(tela.captureStream(plano.fps),{mimeType:"video/webm"});
+    const partes=[];gravador.ondataavailable=e=>{if(e.data&&e.data.size)partes.push(e.data);};
+    const pronto=new Promise(r=>gravador.onstop=r);
+    gravador.start();
+    for(const cena of plano.cenas){
+      ctx.fillStyle="#101418";ctx.fillRect(0,0,plano.largura,plano.altura);
+      ctx.fillStyle="#f5c518";ctx.fillRect(0,0,plano.largura,14);
+      ctx.fillStyle="#e8edf2";ctx.font="bold 52px system-ui,sans-serif";ctx.textAlign="center";
+      const palavras=cena.texto.split(/\s+/);const linhas=[];let linha="";
+      for(const palavra of palavras){if((linha+" "+palavra).trim().length>22){linhas.push(linha.trim());linha=palavra;}else linha+=" "+palavra;}
+      if(linha.trim())linhas.push(linha.trim());
+      linhas.forEach((l,i)=>ctx.fillText(l,plano.largura/2,plano.altura/2+(i-(linhas.length-1)/2)*68));
+      await new Promise(r=>setTimeout(r,cena.duracao*1000));
+    }
+    gravador.stop();await pronto;
+    return URL.createObjectURL(new Blob(partes,{type:"video/webm"}));
+  }catch(e){return null;}
+}
+if(typeof module!=="undefined"&&module.exports)module.exports={decidirZonaSegura,nitidezPixels,contrastePixels,normalizarDominio,decidirDominio,filtrarPedidos,DOMINIOS_ANUNCIO_PADRAO,analisarQuadro,tratarQuadro,prepararFala,planejarVideo,gerarVideoCanvas};

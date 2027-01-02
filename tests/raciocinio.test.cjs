@@ -106,3 +106,21 @@ test('código de verdade: bloqueador decide domínio de anúncio no DNS', () => 
   const lote=filtrarPedidos(['doubleclick.net','exemplo.com.br','ads.yahoo.com']);
   assert.deepEqual(lote.map(x=>x.bloqueia),[true,false,true]);
 });
+
+test('código de verdade: olhos tratam, voz prepara, vídeo planeja', async () => {
+  const fs=require('node:fs'),vm=require('node:vm');
+  const src=fs.readFileSync(new URL('../js/cerebro-legado.js',`file://${__filename}`).pathname,'utf8');
+  const ctx={module:{exports:{}},console};vm.createContext(ctx);vm.runInContext(src.slice(src.indexOf('// --- Código de verdade')),ctx);
+  const {analisarQuadro,tratarQuadro,prepararFala,planejarVideo}=ctx.module.exports;
+  const liso=new Uint8ClampedArray(8*8*4).fill(120);
+  assert.equal(analisarQuadro(liso,8,8).borrado,true);
+  const tabuleiro=new Uint8ClampedArray(8*8*4);
+  for(let y=0;y<8;y++)for(let x=0;x<8;x++){const v=(x+y)%2?230:30;const i=(y*8+x)*4;tabuleiro[i]=tabuleiro[i+1]=tabuleiro[i+2]=v;tabuleiro[i+3]=255;}
+  assert.equal(analisarQuadro(tabuleiro,8,8).borrado,false);
+  assert.equal(tratarQuadro(tabuleiro,8,8).tratou,false);
+  const fala=prepararFala('Bom dia. Veja https://exemplo.com agora! Tudo certo?');
+  assert.equal(fala.frases.length,3);assert.ok(!fala.frases.join(' ').includes('http'));
+  const plano=planejarVideo([{texto:'Título'},{texto:'Nome colocado no início do vídeo para anunciar o assunto.'}]);
+  assert.equal(plano.cenas.length,2);assert.ok(plano.duracaoTotal>=4);assert.equal(plano.cenas[1].inicio,plano.cenas[0].fim);
+  assert.match(await diz('Faz um vídeo sobre título'),/Montando vídeo sobre título/i);
+});
