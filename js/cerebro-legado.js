@@ -796,6 +796,9 @@ const INFORMATICA={
 "sensor de segurança":"capta presença na zona de risco e só libera a ação com a zona livre",
 "imagem borrada":"imagem sem nitidez; tratar em código realça borda e contraste para recuperar leitura, sem inventar o que não está na imagem",
 "processamento de imagem":"tratar a imagem em código: contraste, borda, nitidez e leitura de texto, a partir do que foi captado",
+"esp32":"placa com microcontrolador e Wi-Fi; programada, capta pedido da rede e decide antes de deixar passar",
+"dns":"sistema que traduz nome de domínio em endereço; quem responde o DNS decide se o pedido passa ou é barrado",
+"bloqueador de anúncios":"programa que barra pedido para domínio de anúncio ou rastreador e deixa passar o resto",
 "informática":"estudo e uso do computador para guardar, tratar e transmitir informação",
 "computador":"máquina que recebe dados, processa seguindo instruções e devolve resultado",
 "hardware":"parte física do computador: tela, memória, processador, bateria",
@@ -2038,4 +2041,33 @@ function contrastePixels(dados,fator){
     saida[i+c]=(dados[i+c]-128)*f+128;
   return saida;
 }
-if(typeof module!=="undefined"&&module.exports)module.exports={decidirZonaSegura,nitidezPixels,contrastePixels};
+// Bloqueador de anúncios em código (o princípio do ESP32 no DNS):
+// capta o domínio pedido, razão reconhece se é anúncio/rastreador pela lista,
+// razão decide: barrar ou deixar passar. Lista liberada vence a de bloqueio.
+// Sem placa ligada não barra nada na rede de verdade: decide o pedido, só isso.
+const DOMINIOS_ANUNCIO_PADRAO=["doubleclick.net","googlesyndication.com","googleadservices.com","adservice.google.com","ads.yahoo.com","amazon-adsystem.com"];
+function normalizarDominio(entrada){
+  let d=String(entrada==null?"":entrada).trim().toLowerCase();
+  d=d.replace(/^[a-z][a-z0-9+.-]*:\/\//,"").split(/[/?#]/)[0].split("@").pop().split(":")[0].replace(/\.$/,"");
+  return d.replace(/^www\./,"");
+}
+function dominioCasa(dominio,regra){
+  const r=normalizarDominio(regra);
+  return !!r&&(dominio===r||dominio.endsWith("."+r));
+}
+function decidirDominio(entrada,opcoes){
+  const o=opcoes||{};
+  const bloqueio=o.bloqueio||DOMINIOS_ANUNCIO_PADRAO;
+  const liberado=o.liberado||[];
+  const dominio=normalizarDominio(entrada);
+  if(!dominio)return{dominio,bloqueia:false,acao:"deixar passar",motivo:"sem domínio no pedido",regra:null};
+  const regraLiberada=liberado.find(r=>dominioCasa(dominio,r));
+  if(regraLiberada)return{dominio,bloqueia:false,acao:"deixar passar",motivo:"domínio na lista liberada",regra:normalizarDominio(regraLiberada)};
+  const regraBloqueio=bloqueio.find(r=>dominioCasa(dominio,r));
+  if(regraBloqueio)return{dominio,bloqueia:true,acao:"bloquear",motivo:"domínio de anúncio ou rastreador na lista de bloqueio",regra:normalizarDominio(regraBloqueio)};
+  return{dominio,bloqueia:false,acao:"deixar passar",motivo:"domínio fora da lista de bloqueio",regra:null};
+}
+function filtrarPedidos(pedidos,opcoes){
+  return (pedidos||[]).map(p=>decidirDominio(p,opcoes));
+}
+if(typeof module!=="undefined"&&module.exports)module.exports={decidirZonaSegura,nitidezPixels,contrastePixels,normalizarDominio,decidirDominio,filtrarPedidos,DOMINIOS_ANUNCIO_PADRAO};

@@ -91,3 +91,18 @@ test('código de verdade: sensor decide e imagem é tratada', () => {
   const con=contrastePixels(new Uint8ClampedArray([200,200,200,255]),1.4);
   assert.ok(con[0]>200);
 });
+
+test('código de verdade: bloqueador decide domínio de anúncio no DNS', () => {
+  const fs=require('node:fs'),vm=require('node:vm');
+  const src=fs.readFileSync(new URL('../js/cerebro-legado.js',`file://${__filename}`).pathname,'utf8');
+  const ctx={module:{exports:{}},console};vm.createContext(ctx);vm.runInContext(src.slice(src.indexOf('// --- Código de verdade')),ctx);
+  const {decidirDominio,filtrarPedidos,normalizarDominio}=ctx.module.exports;
+  assert.equal(normalizarDominio('https://www.Exemplo.com.br/pagina?x=1'),'exemplo.com.br');
+  assert.equal(decidirDominio('ads.doubleclick.net').bloqueia,true); // subdomínio de anúncio barra
+  assert.equal(decidirDominio('https://pagead2.googlesyndication.com/pagead/js').acao,'bloquear');
+  assert.equal(decidirDominio('youtube.com').bloqueia,false); // domínio normal passa
+  assert.equal(decidirDominio('naodoubleclick.net').bloqueia,false); // nome parecido não barra
+  assert.equal(decidirDominio('ads.doubleclick.net',{liberado:['doubleclick.net']}).bloqueia,false); // liberado vence
+  const lote=filtrarPedidos(['doubleclick.net','exemplo.com.br','ads.yahoo.com']);
+  assert.deepEqual(lote.map(x=>x.bloqueia),[true,false,true]);
+});
